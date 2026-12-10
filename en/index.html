@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrea Robbiani · Full Stack Developer (Next.js, React, TypeScript)</title>
+  <meta name="description" content="Full stack developer based in Rome. I design and build web apps, subscription platforms, e-commerce and business management tools with Next.js, TypeScript and PostgreSQL, from requirements to production release.">
+  <meta name="author" content="Andrea Robbiani">
+  <link rel="canonical" href="https://andrearob.vercel.app/en/">
+  <link rel="alternate" hreflang="it" href="https://andrearob.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://andrearob.vercel.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://andrearob.vercel.app/">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+  <meta property="og:title" content="Andrea Robbiani · Full Stack Developer (Next.js, React, TypeScript)">
+  <meta property="og:description" content="Full stack developer based in Rome. Web apps, subscription platforms, e-commerce and business management tools with Next.js, TypeScript and PostgreSQL, from requirements to production release.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://andrearob.vercel.app/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="Andrea Robbiani">
+  <meta name="theme-color" content="#021024">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- 2026-11-16 (v15): Ranade (Fontshare) for the whole site, replacing Switzer -->
+  <link href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap" rel="stylesheet">
+  <!-- 2026-10-28: Anton solo per il logo AND / ROB (text= scarica solo quelle lettere e lo spazio, che serve perché Anton sia il "primo carattere disponibile" e dia le misure della riga; display=block: niente logo con un altro carattere e i tagli fuori posto) -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&text=AND%20ROB&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/works.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://andrearob.vercel.app/en/",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://andrearob.vercel.app/#andrea",
+      "name": "Andrea Robbiani",
+      "jobTitle": "Full Stack Developer",
+      "description": "Full stack developer based in Rome. Designs and builds web apps, subscription platforms, e-commerce and business management tools with Next.js, React, TypeScript, PostgreSQL and MySQL, from requirements analysis to production release.",
+      "url": "https://andrearob.vercel.app/en/",
+      "email": "mailto:andrearobbiani94@gmail.com",
+      "telephone": "+39 320 712 2614",
+      "address": { "@type": "PostalAddress", "addressLocality": "Rome", "addressCountry": "IT" },
+      "alumniOf": { "@type": "EducationalOrganization", "name": "Istituto CEFI", "address": "Rome" },
+      "sameAs": ["https://github.com/AndRob94"],
+      "knowsLanguage": ["it", "en", "es", "fr"],
+      "knowsAbout": ["Next.js", "React", "TypeScript", "JavaScript", "Node.js", "PostgreSQL", "MySQL", "Prisma", "Drizzle ORM", "Strapi", "Auth.js", "Stripe", "REST APIs", "Tailwind CSS", "GSAP", "Technical SEO", "Core Web Vitals", "Vercel", "Vitest"]
+    }
+  }
+  </script>
+</head>
+<!-- v14 (2026-10-27): same layout as the Italian page (karta.framer.website style, dark blue and graphite).
+     The v13 page is in _archivio-v13-2026-10-27/en/index.html -->
+<body>
+  <a class="skip" href="#works">Skip to content</a>
+
+  <!-- 2026-10-29 (v15): only the logo top left and the burger top right, which opens a small menu -->
+  <header class="top" id="top">
+    <a class="top__brand" href="#home" data-nav aria-label="Andrea Robbiani, back to the top"><span class="top__mark" aria-hidden="true"><b><i>A</i><i>N</i><i>D</i></b><b><i>R</i><i>O</i><i>B</i></b></span></a>
+    <div class="menu">
+      <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu"><span class="menu__lines" aria-hidden="true"><i></i><i></i></span></button>
+      <div class="menu__panel" id="menu-panel" inert>
+        <nav class="menu__nav" aria-label="Sections">
+          <a href="#works" class="nav__link" data-nav>Works<small>01</small></a>
+          <a href="#about" class="nav__link" data-nav>About<small>02</small></a>
+          <a href="#skills" class="nav__link" data-nav>Skills<small>03</small></a>
+          <a href="#contact" class="nav__link" data-nav>Contact<small>04</small></a>
+        </nav>
+        <div class="menu__foot">
+          <a class="menu__mail" href="mailto:andrearobbiani94@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          <nav class="lang" aria-label="Language">
+            <a class="lang__link" href="/" hreflang="it" lang="it" data-lang-switch data-alt-sheet="progetto-" aria-label="Versione italiana">IT</a>
+            <a class="lang__link is-current" href="/en/" hreflang="en" lang="en" aria-current="page">EN</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flow">
+
+    <!-- 2026-10-29 (v15b): intro and works in one horizontal strip, like v7-v11 (see the Italian page and
+         _archivio-v11-2026-10-14); the stacking-cards version is in _archivio-v15a-2026-10-29. -->
+    <div class="ride" data-ride>
+      <div class="ride__stage">
+        <div class="ride__strip">
+
+    <section class="intro" id="home" data-panel data-alt="inizio">
+      <canvas class="stage__fx" data-dune data-look="wheel" data-flow="3.5 2.4" aria-hidden="true"></canvas>
+      <!-- 2026-12-03: scenes that turn on their own on the wheel (main.js): data-tone = palette colour (0 = night blue),
+           data-at = corner of the text (t/b top or bottom, l/r left or right). The h1 stays the real title -->
+      <div class="intro__claims" data-claims data-reveal>
+        <h1 class="intro__claim" data-tone="0"><span class="sr-only">Andrea Robbiani, Full Stack Developer in Rome. </span><span class="nobr">Websites, e-commerce,</span> <span class="nobr">web apps</span> <span class="nobr">and business tools.</span> <em class="chroma"><span class="nobr">From idea</span> <span class="nobr">to code.</span></em></h1>
+      </div>
+      <p class="intro__claim intro__alt" data-tone="2" data-at="br" aria-hidden="true"><span>From complexity</span> <em>to simplicity.</em></p>
+      <p class="intro__claim intro__alt" data-tone="4" data-at="bl" aria-hidden="true"><span>From storefront</span> <em>to online marketplace.</em></p>
+      <p class="intro__claim intro__alt" data-tone="1" data-at="tr" aria-hidden="true"><span>From identity</span> <em>to experience.</em></p>
+      <p class="intro__claim intro__alt" data-tone="3" data-at="br" aria-hidden="true"><span>From intuition</span> <em>to interaction.</em></p>
+      <div class="intro__side" data-reveal>
+        <p><span class="nobr">Full stack developer in Rome.</span> <span class="nobr">I work with Next.js,</span> <span class="nobr">React and TypeScript,</span> <span class="nobr">from database</span> <span class="nobr">to deployment.</span></p>
+        <div class="btns">
+          <a class="btn btn--main" href="#works" data-nav><span>See the work</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn" href="mailto:andrearobbiani94@gmail.com"><span>Email me</span></a>
+          <button class="intro__pause" type="button" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+        <div class="works__band" aria-hidden="true"><span class="works__band-count">07</span><span class="works__band-title">Works</span><span class="works__band-star">✳</span></div>
+
+        <section class="sec sec--works" id="works" data-panel data-alt="progetti" aria-labelledby="works-title">
+          <h2 class="sr-only" id="works-title">Works</h2>
+          <ol class="works__list">
+          <li class="work" data-tone="1"><button class="work__card" type="button" data-project="01" aria-label="Tour operator · Website · 2026">
+            <span class="work__media"><video src="/assets/video/p01-mappa.mp4" poster="/assets/video/p01-mappa.webp" muted loop playsinline preload="none" width="1280" height="800" aria-hidden="true" style="--pos: 62% 0%"></video></span>
+            <span class="work__vtitle" aria-hidden="true">Tour <em>operator</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Website · 2026</span><span class="work__title">Tour <em>operator</em></span><span class="work__num">01</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <li class="work" data-tone="3"><button class="work__card" type="button" data-project="07" aria-label="Photography portfolio · Website · 2026">
+            <span class="work__media"><video src="/assets/video/p07-gallerie.mp4" poster="/assets/video/p07-gallerie.webp" muted loop playsinline preload="none" width="1280" height="762" aria-hidden="true" style="--pos: 50% 33%"></video></span>
+            <span class="work__vtitle" aria-hidden="true">Photography <em>portfolio</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Website · 2026</span><span class="work__title">Photography <em>portfolio</em></span><span class="work__num">02</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <!-- 2026-11-13: progetto 02 (letti tessili) nascosto, è una proposta e non si può mostrare.
+          <li class="work" data-tone="2"><button class="work__card" type="button" data-project="02" aria-label="Upholstered beds · Prototype · 2026">
+            <span class="work__media"><img src="/assets/img/p02-copertina.webp" alt="" width="1008" height="630" loading="lazy" decoding="async" style="--pos: 79% 100%"></span>
+            <span class="work__vtitle" aria-hidden="true">Upholstered <em>beds</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Prototype · 2026</span><span class="work__title">Upholstered <em>beds</em></span><span class="work__num">03</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          -->
+          <li class="work" data-tone="3"><button class="work__card" type="button" data-project="06" aria-label="Party decorations · E-commerce · 2026">
+            <span class="work__media"><video src="/assets/video/p06-palloncini.mp4" poster="/assets/video/p06-palloncini.webp" muted loop playsinline preload="none" width="1280" height="800" aria-hidden="true" style="--pos: 18% 100%"></video></span>
+            <span class="work__vtitle" aria-hidden="true">Party <em>decorations</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">E-commerce · 2026</span><span class="work__title">Party <em>decorations</em></span><span class="work__num">03</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <li class="work" data-tone="1"><button class="work__card" type="button" data-project="03" aria-label="Pharmaceutical company · Websites and private area · 2025">
+            <span class="work__media"><img src="/assets/img/p03-1.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" style="--pos: 62% 30%; --zoom: 1.25; --origin: 0% 50%"></span>
+            <span class="work__vtitle" aria-hidden="true">Pharmaceutical <em>company</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Websites and private area · 2025</span><span class="work__title">Pharmaceutical <em>company</em></span><span class="work__num">04</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <li class="work" data-tone="3"><button class="work__card" type="button" data-project="04" aria-label="Market research · Website · 2025">
+            <span class="work__media"><video src="/assets/video/p04-hero.mp4" poster="/assets/video/p04-hero.webp" muted loop playsinline preload="none" width="1280" height="800" aria-hidden="true" style="--pos: 8% 50%; --zoom: 1.18; --origin: 0% 100%"></video></span>
+            <span class="work__vtitle" aria-hidden="true">Market <em>research</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Website · 2025</span><span class="work__title">Market <em>research</em></span><span class="work__num">05</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <li class="work" data-tone="2"><button class="work__card" type="button" data-project="08" aria-label="Live music · Website · 2025">
+            <span class="work__media"><img src="/assets/img/p08-copertina.webp" alt="" width="818" height="728" loading="lazy" decoding="async" style="--pos: 50% 0%"></span>
+            <span class="work__vtitle" aria-hidden="true">Live <em>music</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">Website · 2025</span><span class="work__title">Live <em>music</em></span><span class="work__num">06</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          <li class="work" data-tone="3"><button class="work__card" type="button" data-project="05" aria-label="Archive for collectors · SaaS · 2025">
+            <span class="work__media"><img src="/assets/img/p05-copertina.webp" alt="" width="1104" height="690" loading="lazy" decoding="async" style="--pos: 78% 20%"></span>
+            <span class="work__vtitle" aria-hidden="true">Archive <em>for collectors</em></span>
+            <span class="work__info" aria-hidden="true"><span class="work__kind">SaaS · 2025</span><span class="work__title">Archive <em>for collectors</em></span><span class="work__num">07</span><span class="work__btn"><span>The project</span></span></span>
+          </button></li>
+          </ol>
+          <div class="works__end">
+            <p class="works__end-text">About <em>and skills.</em></p>
+            <a class="works__more" href="https://github.com/AndRob94" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
+            <span class="works__end-hint">Scroll <span class="works__end-arrow" aria-hidden="true">↓</span></span>
+          </div>
+        </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== .02 About (2026-10-29, v15: About and Experience in one section, little text; same structure as
+         the Italian page: one large sentence, then a table with labels on the left) ========== -->
+    <section class="sec sec--about" id="about" data-panel data-alt="chi-sono" aria-labelledby="about-title">
+      <header class="head">
+        <h2 class="head__title" id="about-title" data-split data-pop>About<sup>.02</sup></h2>
+      </header>
+
+      <div class="about__intro">
+        <p class="about__lead" data-reveal>I'm a full stack developer: I turn a business need into a product that works, <span>with Next.js, React and TypeScript on PostgreSQL and MySQL.</span></p>
+        <div class="about__aside" data-reveal>
+          <a class="btn" href="/cv/andrea-robbiani-cv.pdf" download="Andrea-Robbiani-CV.pdf" hreflang="it"><span>Download CV (IT)</span></a>
+        </div>
+      </div>
+
+      <!-- id="experience" here (no longer a panel of its own): old #experience links land on the list -->
+      <div class="about__table" id="experience">
+        <div class="about__row" data-reveal>
+          <h3 class="label about__label">Experience</h3>
+          <ol class="xp">
+            <li class="xp__item">
+              <div class="xp__head"><h4 class="xp__role">Full Stack Developer</h4><p class="xp__place">Communications agency, Rome</p></div>
+              <p class="xp__text">Multi-country websites, SaaS platforms with Stripe, e-commerce and management tools, from brief to deploy.</p>
+              <p class="xp__years">2026 – present</p>
+            </li>
+            <li class="xp__item">
+              <div class="xp__head"><h4 class="xp__role">Diploma in Web Development</h4><p class="xp__place">Istituto CEFI, Rome</p></div>
+              <p class="xp__text">JavaScript, PHP, MySQL, WordPress, SEO.</p>
+              <p class="xp__years">2025 – 2026</p>
+            </li>
+            <li class="xp__item">
+              <div class="xp__head"><h4 class="xp__role">Digital communications</h4><p class="xp__place">Italy and Germany</p></div>
+              <p class="xp__text">Websites, social media and newsletters for companies in Italy and Germany.</p>
+              <p class="xp__years">2017 – 2025</p>
+            </li>
+          </ol>
+        </div>
+        <div class="about__row" data-reveal>
+          <h3 class="label about__label">Spoken languages</h3>
+          <ul class="langs">
+            <li><b>Italian</b> native</li>
+            <li><b>English</b> C1</li>
+            <li><b>Spanish</b> C1</li>
+            <li><b>French</b> B2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== .03 Skills (2026-10-29: the large card with the main stack, then six groups in columns; UX/UI and
+         technical SEO sit in front end, languages are already in About) ========== -->
+    <section class="sec sec--skills" id="skills" data-panel data-alt="competenze" aria-labelledby="skills-title">
+      <header class="head">
+        <h2 class="head__title" id="skills-title" data-split data-pop>Skills<sup>.03</sup></h2>
+      </header>
+
+
+      <div class="skills">
+        <div class="skills__group" data-reveal><h3 class="skills__title">Languages</h3><ul class="skills__list"><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></div>
+        <div class="skills__group" data-reveal><h3 class="skills__title">Front end</h3><ul class="skills__list"><li>React</li><li>Next.js (App Router, Server Actions)</li><li>Tailwind CSS</li><li>GSAP</li><li>Framer Motion</li><li>UX/UI</li><li>Technical SEO</li></ul></div>
+        <div class="skills__group" data-reveal><h3 class="skills__title">Back end</h3><ul class="skills__list"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Auth.js</li><li>Prisma</li><li>Drizzle ORM</li><li>Strapi</li></ul></div>
+        <div class="skills__group" data-reveal><h3 class="skills__title">Databases</h3><ul class="skills__list"><li>PostgreSQL</li><li>MySQL / MariaDB</li><li>SQLite</li></ul></div>
+        <div class="skills__group" data-reveal><h3 class="skills__title">Integrations</h3><ul class="skills__list"><li>Stripe (subscriptions, webhooks)</li><li>Nodemailer / SMTP</li><li>Third-party APIs</li></ul></div>
+        <div class="skills__group" data-reveal><h3 class="skills__title">Workflow <span class="nobr">and deploy</span></h3><ul class="skills__list"><li>Git</li><li>Vitest</li><li>Vercel</li><li>cPanel</li><li>Plesk</li><li>WordPress</li></ul></div>
+      </div>
+      <a class="skills__gh" href="https://github.com/AndRob94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg><span>My code on GitHub</span><i aria-hidden="true">↗</i></a>
+    </section>
+
+    <!-- ========== .04 Contact (2026-10-29: the large email, the phone, one line and the buttons; below, a one-row
+         footer) ========== -->
+    <section class="sec sec--contact" id="contact" data-panel data-alt="contatti" aria-labelledby="contact-title">
+      <header class="head">
+        <h2 class="head__title" id="contact-title" data-split data-pop>Let's talk<sup>.04</sup></h2>
+      </header>
+      <div class="contact">
+        <a class="contact__mail" href="mailto:andrearobbiani94@gmail.com" data-reveal>andrearobbiani94@gmail.com</a>
+        <div class="contact__row" data-reveal>
+          <div class="contact__info">
+            <a class="contact__tel" href="tel:+393207122614">+39 320 712 2614</a>
+            <p class="contact__note">I reply within 24 hours.</p>
+          </div>
+          <div class="contact__actions">
+            <div class="btns">
+              <a class="btn btn--main" href="mailto:andrearobbiani94@gmail.com"><span>Email me</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+              <a class="btn" href="/cv/andrea-robbiani-cv.pdf" download="Andrea-Robbiani-CV.pdf" hreflang="it"><span>Download CV (IT)</span></a>
+            </div>
+            <!-- 2026-10-29: the phone icon's viewBox is shifted (-.85, -.3) because the drawing is off-centre in its
+                 24 × 24 box (getBBox centre 11.15 / 11.71), so it sits in the middle of the circle like the other two -->
+            <ul class="social" aria-label="Profiles and contacts">
+              <li><a href="https://github.com/AndRob94" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
+              <li><a href="mailto:andrearobbiani94@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6.5h18v11H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3.5 7 8.5 6.5L20.5 7"/></svg></a></li>
+              <li><a href="tel:+393207122614" aria-label="Phone"><svg viewBox="-.85 -.3 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5 9 7.4l-1.9 1.9a12.7 12.7 0 0 0 5.6 5.6l1.9-1.9 3.9 2.4-.8 3.2c-.2.9-1 1.4-1.9 1.3A16.5 16.5 0 0 1 3.8 7.9c0-.9.5-1.7 1.3-1.9z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="foot">
+        <p class="foot__copy"><span class="top__mark" aria-hidden="true"><b><i>A</i><i>N</i><i>D</i></b><b><i>R</i><i>O</i><i>B</i></b></span><span>© 2026 Andrea Robbiani · Rome</span></p>
+        <a class="foot__link foot__link--top" href="#home" data-nav>Back to top <span aria-hidden="true">↑</span></a>
+        <a class="foot__link foot__link--lang" href="/" hreflang="it" lang="it" data-lang-switch data-alt-sheet="progetto-">Versione italiana</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="sheet" id="sheet" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Project details"></div>
+  <script src="/works.js" defer></script>
+  <script src="/main.js" defer></script>
+  <script src="/dune.js" defer></script>
+<script type="application/json" id="projects-data">{"01": {"title": "Tour <em>operator<\/em>", "chip": "Website · ongoing", "year": "2026", "role": "Full stack development", "client": "Tour operator, Rome", "status": "Ongoing, with no downtime for the live service", "lead": "Incremental redesign of a tour operator's platform, starting from a custom PHP site with a built-in tour management system. New information architecture, CMS, mobile optimisation, accessibility and technical SEO, without interrupting the service in production.", "feats": ["Tours, journeys and destinations", "3D map of Italy linked to the list of regions", "Magazine and search", "Private-link travel proposals", "Admin area: tours, drafts, articles, users, logs", "Tests with Vitest", "Custom 404 page"], "stack": "Next.js 16 · TypeScript · PHP · MySQL / MariaDB · Vitest · Plesk", "link": "", "imgs": [["p01-1", "Home"], ["p01-mobile", "On mobile", "phone"], ["p01-mappa", "Destinations · 3D map of Italy", "video"], ["p01-2", "Tour · You may also like, suggested tours"], ["p01-3", "Tour · photo gallery"], ["p01-4", "Navigation menu"], ["p01-5", "City & Beyond · Colosseum Underground"], ["p01-6", "Exclusive collection · private and after-hours access"], ["p01-7", "Tour · 7 days in Capri, the Amalfi Coast and Naples"], ["p01-404", "404 page · attention to detail"]]}, "03": {"title": "Pharmaceutical <em>company<\/em>", "chip": "Websites and private area", "year": "2025 – 2026", "role": "Full stack development, private area", "client": "International pharmaceutical group", "status": "Live", "lead": "A multi-country website ecosystem (including Italy and Bulgaria) with a headless CMS and a private area. Content is localised and managed independently by each subsidiary.", "feats": ["Multi-country, multilingual sites", "Catalogue filtered by therapeutic area", "Product pages with package leaflets", "Private area for doctors and medical reps", "Documents, announcements and video training", "GSAP animations", "Custom 404 page"], "stack": "Next.js · Strapi · MySQL · PostgreSQL · Drizzle · GSAP", "link": "", "imgs": [["p03-1", "Home"], ["p03-mobile", "On mobile", "phone"], ["p03-2", "Catalogue with filters"], ["p03-3", "Product page"], ["p03-4", "Our history"], ["p03-404", "404 page · attention to detail"]]}, "04": {"title": "Market <em>research<\/em>", "chip": "Website", "year": "2025", "role": "Front end development", "client": "Market research institute, Rome", "status": "Live", "lead": "Corporate website for a Rome-based market research and polling institute, designed to present its services and publications and to generate qualified leads.", "feats": ["Company, consulting and research sections", "Pages for each type of research", "Digital and geomarketing area", "Downloadable company profile", "Technical SEO"], "stack": "Next.js · TypeScript · Tailwind CSS", "link": "", "imgs": [["p04-hero", "Home · the headline assembles letter by letter", "video"], ["p04-mobile", "On mobile", "phone"], ["p04-1", "Research · brand awareness, evaluation criteria"], ["p04-2", "Market · the nine sectors"], ["p04-3", "Geomarketing · how strong is the competition?"]]}, "05": {"title": "Archive <em>for collectors<\/em>", "chip": "SaaS", "year": "2025 – 2026", "role": "End-to-end design and development", "client": "Personal project", "status": "Live", "lead": "Subscription platform for cataloguing and managing collections, with authentication, recurring Stripe plans with webhooks, and a user dashboard. Two products on the same codebase: one for LEGO® sets, one for video games and consoles.", "feats": ["Automatic valuations (Rebrickable, BrickEconomy, IGDB, PriceCharting)", "Value history", "Wishlists and public collections", "Printable export and backups", "Stripe subscriptions with free trial and webhooks", "Scheduled price updates"], "stack": "Next.js · Auth.js · Drizzle · MySQL · Stripe", "imgs": [["p05-1", "home"], ["p05-mobile", "On mobile", "phone"], ["p05-esplora-mobile", "On mobile · browse the catalogue", "phone"], ["p05-export-mobile", "On mobile · export to PDF", "phone"], ["p05-2", "Sign up and plan selection"], ["p05-3", "Sign in"]], "link": ""}, "06": {"title": "Party <em>decorations<\/em>", "chip": "E-commerce", "year": "2026", "role": "Full stack development", "client": "Party and event styling", "status": "In development", "lead": "E-commerce for renting party and event decorations, with an admin panel, an API, invitation management and a relational database.", "feats": ["Printables shop and rentals", "Cart and accounts", "Venue requests", "Invitations and emails with Nodemailer", "Catalogue management", "Deployed on Plesk"], "stack": "Next.js · MySQL · REST API · Nodemailer · Plesk", "link": "", "imgs": [["p06-palloncini", "Home · balloons to inflate with the pump, grab and throw", "video"], ["p06-1", "Home"], ["p06-mobile", "On mobile", "phone"], ["p06-2", "Decoration rentals"], ["p06-3", "Printables shop"], ["p06-4", "Venues"]]}, "07": {"title": "Photography <em>portfolio<\/em>", "chip": "Website", "year": "2026", "role": "Design and front end development", "client": "Virginia Gallozzi, photographer in Rome", "status": "Live", "lead": "Portfolio website for a photographer: a typographic opening where words and photographs interlock, four themed galleries and gallery pages that stay still while the photos rise with the scroll. On mobile the opening becomes a sequence of full-screen photos that change on their own.", "feats": ["Typographic opening with photos set between the words", "Gallery index: each entry opens into a strip of photos, also rotating on its own", "Still gallery pages, with photos of different sizes rising with the scroll", "Footer where the logotype brings the background photo into focus", "Mobile opening with full-screen photos", "Panel menu, dedicated mobile layout"], "stack": "HTML · CSS · JavaScript · Vercel", "link": "https://notaph.vercel.app", "imgs": [["p07-gallerie", "Galleries · each entry opens into a strip of photos", "video"], ["p07-mobile", "On mobile", "phone"], ["p07-1", "Home · typographic opening"], ["p07-2", "Gallery · the page stays still, the photos rise with the scroll"], ["p07-3", "Gallery · featured photo"], ["p07-4", "Footer · the logotype brings the rock into focus"]]}, "08": {"title": "Live <em>music<\/em>", "chip": "Website", "year": "2025", "role": "Full stack development", "client": "Live music productions", "status": "Live", "lead": "Website for a live music production agency: an archive of events and artists, an English version and an admin panel so the team can update content on its own.", "feats": ["Events and artists archive", "English version", "Admin panel", "Photo galleries"], "stack": "HTML · JavaScript · Node.js · Express", "link": "", "imgs": [["p08-1", "Home · featured event"], ["p08-mobile", "On mobile", "phone"], ["p08-2", "Home · about us"], ["p08-3", "Events"], ["p08-4", "About · concert promoter"]]}}</script>
+</body>
+</html>

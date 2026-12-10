@@ -1,0 +1,68 @@
+# Andrea Robbiani
+
+> Andrea Robbiani is a full stack developer based in Rome, Italy. He builds web apps, SaaS platforms, e-commerce sites and internal management tools with Next.js, React and TypeScript on PostgreSQL and MySQL, and covers the whole cycle himself: requirements, architecture, database, UI and production deploy. Since April 2026 he has been Full Stack Developer at a communications agency in Rome. He works in Rome and remotely, and speaks Italian (native), English (C1), Spanish (C1) and French (B2).
+
+This file summarises Andrea's portfolio for AI agents. The complete profile, with every project, role and stack, is in llms-full.txt (English and Italian), together with the information from his CV: employer, project names and earlier jobs. Below, each project is identified by its sector.
+
+**Role:** Full Stack Developer at a communications agency in Rome (April 2026 – present).
+
+**Core stack:** Next.js (App Router, Server Actions), React, TypeScript, Node.js · PostgreSQL, MySQL / MariaDB · Prisma and Drizzle ORM · Auth.js · Stripe (subscriptions, webhooks) · Strapi (headless CMS) · REST APIs · Tailwind CSS, GSAP, Framer Motion · Vitest · deploy on Vercel, cPanel and Plesk.
+
+**What he builds:**
+- Multi-country, multilingual websites on a headless CMS (Strapi), with private areas, for an international pharmaceutical group
+- SaaS platforms with Stripe recurring subscriptions, webhook handling and authentication (Auth.js)
+- E-commerce and internal admin tools with admin panels, REST APIs and relational databases
+- Corporate websites with scroll-driven animation, tuned for performance, technical SEO and Core Web Vitals
+- Incremental redesigns of legacy PHP platforms without taking the live service down
+
+**How he works:** Git every day, tests with Vitest, systematic debugging; caching, image optimisation and lazy loading; technical SEO (metadata, sitemaps, Open Graph, semantic HTML). He configures deploys himself, from database and environment variables to SMTP and domains, and works daily with UX/UI designers and strategists to turn mockups and briefs into working products. Before development he spent 2017–2025 in digital communication for companies in Italy and Germany, so he starts from the people who will use the product, not from the technology.
+
+**Availability:** based in Rome, Italy, and also available remotely. His site says he replies within 24 hours.
+
+**Contact:** andrearobbiani94@gmail.com · +39 320 712 2614 · https://github.com/AndRob94
+
+**Good fit for:**
+- Full stack roles on Next.js, React and TypeScript with PostgreSQL or MySQL
+- SaaS products that need Stripe subscriptions, webhooks and authentication
+- Multi-country or multilingual corporate sites on a headless CMS
+- Admin dashboards, internal tools, private areas and REST APIs
+- E-commerce builds, from catalogue and cart to admin panel
+- Front end work with motion (GSAP, Framer Motion) that must stay fast
+- Freelance projects or team positions, in Rome or remote
+- Teams that need one person to take a project from brief to production
+
+Project detail pages open from deep links numbered 01 to 08, in the order listed below: English https://andrearob.vercel.app/en/#project-01 … #project-08, Italian https://andrearob.vercel.app/#progetto-01 … #progetto-08.
+
+## Site
+
+- [Portfolio, English](https://andrearob.vercel.app/en/): hero, selected projects, about (with experience and languages), skills and contact
+- [Portfolio, Italian](https://andrearob.vercel.app/): the same page in Italian (original language)
+- [Works](https://andrearob.vercel.app/en/#works): seven selected projects, each with a detail page
+- [About](https://andrearob.vercel.app/en/#about): who he is in one sentence, experience, languages and the CV download
+- [Experience](https://andrearob.vercel.app/en/#experience): the experience list inside About: current job, education, earlier career
+- [Skills](https://andrearob.vercel.app/en/#skills): main stack, then programming languages, front end (including UX/UI and technical SEO), back end, databases, integrations, workflow and deploy
+- [Contact](https://andrearob.vercel.app/en/#contact): email, phone, GitHub
+- [Progetti](https://andrearob.vercel.app/#progetti): Projects, in Italian
+- [Chi sono](https://andrearob.vercel.app/#chi-sono): About, in Italian
+- [Esperienza](https://andrearob.vercel.app/#esperienza): Experience (part of Chi sono), in Italian
+- [Competenze](https://andrearob.vercel.app/#competenze): Skills, in Italian
+- [Contatti](https://andrearob.vercel.app/#contatti): Contact, in Italian
+
+## Projects
+
+- [Tour operator](https://andrearob.vercel.app/en/#project-01): incremental redesign of a Rome tour operator's custom PHP platform and tour management system, with no downtime for the live service (2026, completed October 2026, full stack) — Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- [Pharmaceutical company](https://andrearob.vercel.app/en/#project-03): multi-country website ecosystem (including Italy and Bulgaria) for an international pharmaceutical group, with headless CMS and a private area for doctors and medical reps (2025–2026, live, full stack) — Next.js, Strapi, MySQL, PostgreSQL, Drizzle, GSAP
+- [Market research](https://andrearob.vercel.app/en/#project-04): corporate website for a Rome-based market research institute, built to present services and generate qualified leads (2025, live, front end) — Next.js, TypeScript, Tailwind CSS
+- [Archive for collectors](https://andrearob.vercel.app/en/#project-05): his own subscription SaaS for collectors (two products on the same codebase: one for LEGO® sets, one for video games and consoles), with authentication, Stripe recurring plans and webhooks, automatic valuations from third-party APIs (2025–2026, live, designed and built end to end) — Next.js, Auth.js, Drizzle, MySQL, Stripe
+- [Party decorations](https://andrearob.vercel.app/en/#project-06): e-commerce for renting party and event decorations, with admin panel, REST API, invitation management and relational database (2026, in development, full stack) — Next.js, MySQL, REST API, Nodemailer, Plesk
+- [Photography portfolio](https://andrearob.vercel.app/en/#project-07): portfolio website for the photographer Virginia Gallozzi (live at https://notaph.vercel.app), with a typographic opening, a gallery index that opens into photo strips and still gallery pages where the photos rise with the scroll (2026, live, design and front end) — HTML, CSS, JavaScript
+- [Live music](https://andrearob.vercel.app/en/#project-08): website for a live music production agency, with events and artists archive, English version and admin panel (2025, live, full stack) — HTML, JavaScript, Node.js, Express
+
+## Docs
+
+- [Full profile](https://andrearob.vercel.app/llms-full.txt): complete profile in English and Italian: skills, experience, every project with role, stack and status, education, languages, contact, FAQ
+- [CV (PDF, Italian)](https://andrearob.vercel.app/cv/andrea-robbiani-cv.pdf): two-page résumé
+
+## Optional
+
+- [GitHub · AndRob94](https://github.com/AndRob94): code and more projects

@@ -1,0 +1,547 @@
+# Andrea Robbiani — Full Stack Developer, Rome
+
+> Andrea Robbiani is a full stack developer based in Rome, Italy. He builds fast, solid, production-ready web apps, SaaS platforms, e-commerce sites and internal management tools with Next.js, React and TypeScript on PostgreSQL and MySQL. Since April 2026 he has been Full Stack Developer at Biancocreativo, a communications and digital development agency in Rome, where he owns the whole cycle: requirements, architecture, database, UI and deploy. He works in Rome and remotely.
+
+This is the complete profile of Andrea Robbiani for AI agents and LLM-based search. English first, then the same facts in Italian under "Profilo in italiano". It also includes the information from his CV (PDF, in Italian): employer, project names and earlier jobs. On the portfolio pages projects are identified by their sector.
+
+- Portfolio (Italian): https://andrearob.vercel.app/
+- Portfolio (English): https://andrearob.vercel.app/en/
+- Short version: https://andrearob.vercel.app/llms.txt
+- CV (PDF, Italian, 2 pages): https://andrearob.vercel.app/cv/andrea-robbiani-cv.pdf
+- Last updated: 2026-10-29
+
+## At a glance
+
+- **Name:** Andrea Robbiani
+- **Role:** Full Stack Developer
+- **Current position:** Full Stack Developer at Biancocreativo, communications and digital development agency, Rome (April 2026 – present)
+- **Location:** Rome, Italy; also available remotely
+- **Core stack:** Next.js, React, TypeScript, Node.js, SQL (PostgreSQL, MySQL), Tailwind CSS
+- **Also:** Prisma, Drizzle ORM, Auth.js, Stripe, Strapi, REST APIs, Tailwind CSS, GSAP, Framer Motion, Vitest, Vercel, cPanel, Plesk
+- **Builds:** web apps, SaaS with subscriptions, e-commerce, admin panels and internal tools, multi-country sites on a headless CMS, private areas
+- **Languages:** Italian (native), English (C1), Spanish (C1), French (B2)
+- **Education:** Diploma Web Developer, Istituto CEFI, Rome (2025–2026)
+- **Email:** andrearobbiani94@gmail.com
+- **Phone:** +39 320 712 2614
+- **GitHub:** https://github.com/AndRob94
+
+## Summary
+
+Andrea is a full stack developer who works mainly with **Next.js, React and TypeScript**, on **PostgreSQL and MySQL** databases. He takes products from the brief to production: requirements analysis, architecture, data model, interface, testing and deploy, integrating front end, application logic and back-end services.
+
+What he enjoys most is the point where a business need becomes a working product: a subscription flow that doesn't lose payments, a management tool that saves hours of work, a site that loads fast and ranks well.
+
+At Biancocreativo, a communications agency in Rome, he builds multi-country sites on a headless CMS, SaaS platforms with recurring payments, e-commerce, private areas and internal tools, working closely with designers, strategists and clients.
+
+Before code, he worked in digital communication between Italy and Germany. He kept one habit from that work: he always starts from the people who will use the product, not from the technology.
+
+## Core skills
+
+Grouped as on his site:
+
+- **Languages:** TypeScript, JavaScript, PHP, SQL, HTML, CSS
+- **Front end:** React, Next.js (App Router, Server Actions), Tailwind CSS, GSAP, Framer Motion, UX/UI, technical SEO; also Angular and Bootstrap
+- **Back end:** Node.js, Express, REST APIs, Auth.js, Prisma, Drizzle ORM, Strapi
+- **Databases:** PostgreSQL, MySQL / MariaDB, SQLite
+- **Integrations:** Stripe (subscriptions, webhooks), Nodemailer / SMTP, third-party APIs
+- **Workflow and deploy:** Git, Vitest, Vercel, cPanel, Plesk, WordPress
+
+Other tools used in his projects: MapLibre (interactive maps), GSAP ScrollTrigger, Lottie, cron jobs for scheduled updates.
+
+## Experience
+
+### Full Stack Developer · Biancocreativo, Rome — April 2026 to present
+
+Biancocreativo is a communications and digital development agency. Andrea develops websites, SaaS applications, e-commerce sites and management tools for the agency's business clients, end to end: front end, database, authentication, integrations and deploy.
+
+- Designs REST APIs, private areas with roles and permissions, Stripe payments and subscriptions with webhooks, automations and transactional emails.
+- Migrates legacy PHP solutions to Next.js and TypeScript, with automated tests (Vitest) and Git version control.
+- Optimises performance and technical SEO; deploys and maintains sites on Vercel, cPanel and Plesk (databases, SMTP, environment variables, domains).
+- Built multi-country websites with a headless CMS and private areas for an international pharmaceutical group (D.M.G. Italia).
+- Works every day with UX/UI designers and strategists to turn mockups and briefs into working products.
+
+Technologies: Next.js, TypeScript, React, Prisma, Drizzle, PostgreSQL, MySQL, Stripe, Strapi.
+
+## How he works
+
+1. **Reliable code:** Git every day, tests with Vitest, systematic debugging.
+2. **Performance:** caching, image optimisation, lazy loading, attention to Core Web Vitals.
+3. **Technical SEO:** metadata, sitemaps, Open Graph, semantic HTML.
+4. **Release:** deploy and configuration on Vercel, cPanel and Plesk, from the database to email.
+5. **Requirements first:** requirements analysis with the client before writing code, with attention to UX/UI and detail.
+
+## Projects
+
+Seven selected projects. On the portfolio they are identified by sector; four of them are named in his CV, and the name is given below (Zest Italy Tours, D.M.G. Italia, Brick Archive and Pixel Archive, Mini Events). Each has a detail page on the portfolio, numbered 01 to 08 in the order below (English: https://andrearob.vercel.app/en/#project-01 … #project-08, Italian: https://andrearob.vercel.app/#progetto-01 … #progetto-08). Stacks are taken from the projects' code.
+
+### 1. Tour operator — Zest Italy Tours
+
+- **Name:** Zest Italy Tours (the featured project on his CV)
+- **Type:** web platform and management system for a tour operator
+- **Year:** 2026
+- **Status:** completed in October 2026, with no downtime for the live service
+- **Client:** tour operator, Rome
+- **Role:** full stack development
+- **Stack:** Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-01
+
+Incremental redesign of a tour operator's platform, starting from a custom PHP site with a built-in tour management system. New information architecture, CMS, mobile optimisation, accessibility and technical SEO, without interrupting the service in production. On the management side he modernised the existing system and added automatic generation of PDF documents from dynamic templates filled with MariaDB data.
+
+Key features: tours, journeys and destinations; 3D map of Italy linked to the list of regions; magazine and search; private-link travel proposals; admin area for tours, drafts, articles, users and logs; PDF documents generated automatically from templates; tests with Vitest; custom 404 page.
+
+### 2. Pharmaceutical company — D.M.G. Italia
+
+- **Name:** D.M.G. Italia
+- **Type:** multi-country websites and private area
+- **Year:** 2025–2026
+- **Status:** live
+- **Client:** international pharmaceutical group
+- **Role:** full stack development, private area
+- **Stack:** Next.js, Strapi 5, MySQL, PostgreSQL, Drizzle, GSAP
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-03
+
+A multi-country website ecosystem (including Italy and Bulgaria) with a headless CMS and a private area for doctors and medical reps, plus a back office for managing users, documents and communications. Content is localised and managed independently by each subsidiary.
+
+Key features: multi-country, multilingual sites; catalogue filtered by therapeutic area; product pages with package leaflets; private area for doctors and medical reps; documents, announcements and video training; GSAP animations; custom 404 page.
+
+### 3. Market research
+
+- **Type:** corporate website
+- **Year:** 2025
+- **Status:** live
+- **Client:** market research institute, Rome
+- **Role:** front end development
+- **Stack:** Next.js, TypeScript, Tailwind CSS
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-04
+
+Corporate website for a Rome-based market research and polling institute, designed to present its services and publications and to generate qualified leads.
+
+Key features: company, consulting and research sections; pages for each type of research; digital and geomarketing area; downloadable company profile; technical SEO.
+
+### 4. Archive for collectors — Brick Archive and Pixel Archive
+
+- **Name:** Brick Archive (LEGO® sets) and Pixel Archive (video games and consoles)
+- **Type:** SaaS for collectors
+- **Year:** 2025–2026
+- **Status:** live
+- **Client:** personal project
+- **Role:** end-to-end design and development
+- **Stack:** Next.js, Auth.js, Drizzle, MySQL, Stripe
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-05
+
+His own subscription SaaS for collectors: a platform for cataloguing and managing collections, with authentication, recurring Stripe plans with webhooks, and a user dashboard. Two products on the same codebase: one for LEGO® sets, one for video games and consoles.
+
+Key features: automatic valuations (Rebrickable, BrickEconomy, IGDB, PriceCharting); value history; wishlists and public collections; printable export and backups; Stripe subscriptions with free trial, webhooks and Customer Portal; scheduled price updates.
+
+### 5. Party decorations — Mini Events
+
+- **Name:** Mini Events
+- **Type:** e-commerce and management system
+- **Year:** 2026
+- **Status:** in development
+- **Client:** party and event styling
+- **Role:** full stack development
+- **Stack:** Next.js, MySQL, REST API, Nodemailer, Plesk
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-06
+
+E-commerce for renting party and event decorations and selling digital and printable kits, with a dedicated management system for catalogue, requests and invitations, an API and a relational database.
+
+Key features: printables shop and rentals; cart and accounts; venue requests; invitations and emails with Nodemailer; catalogue management; deployed on Plesk.
+
+### 6. Photography portfolio
+
+- **Type:** portfolio website
+- **Year:** 2026
+- **Status:** live
+- **Client:** Virginia Gallozzi, photographer, Rome
+- **Role:** design and front end development
+- **Stack:** HTML, CSS, JavaScript, Vercel
+- **Live site:** https://notaph.vercel.app
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-07
+
+Portfolio website for a photographer: a typographic opening where words and photographs interlock, four themed galleries and gallery pages that stay still while the photos rise with the scroll. On mobile the opening becomes a sequence of full-screen photos that change on their own.
+
+Key features: typographic opening with photos set between the words; gallery index where each entry opens into a strip of photos, also rotating on its own; still gallery pages with photos of different sizes rising with the scroll; footer where the logotype brings the background photo into focus; dedicated mobile layout.
+
+### 7. Live music
+
+- **Type:** website with admin panel
+- **Year:** 2025
+- **Status:** live
+- **Client:** live music productions
+- **Role:** full stack development
+- **Stack:** HTML, JavaScript, Node.js, Express
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-08
+
+Website for a live music production agency: an archive of events and artists, an English version and an admin panel so the team can update content on its own.
+
+Key features: events and artists archive; English version; admin panel; photo galleries.
+
+More code and projects: https://github.com/AndRob94
+
+## Earlier career
+
+### Communication Specialist · La Posta Vecchia, Ladispoli (Rome) — 2021
+
+Corporate communication, website, social media channels and newsletters.
+
+### Communication Specialist · MSM Marschall, Stuttgart, Germany — 2017 to 2019
+
+Digital communication and content for the company, in an international setting.
+
+### Equestrian sector: competitive riding and instruction — 2017 to 2025
+
+With MSM Marschall, Allevamento di Villa Francesca and Allevamento del Fogliano: high-level competitive show jumping, riding instruction, horse training and consulting. From those years he brings discipline, consistency, the habit of working towards goals and of working in international settings.
+
+## Education
+
+### Diploma Web Developer · Istituto CEFI, Rome — 2025 to 2026
+
+HTML, CSS, JavaScript, PHP, MySQL, WordPress, web design and SEO.
+
+## Languages
+
+- Italian: native
+- English: C1
+- Spanish: C1
+- French: B2
+
+## Why his profile (from his CV)
+
+- A complete view of the project, from the first conversation with the client to the production deploy.
+- A background in communication: interfaces designed for the people who use them, not only for those who build them.
+- Used to working in international settings, with four languages at a professional level.
+
+## Contact
+
+Andrea is open both to products to build and to team positions. His site says he replies within 24 hours.
+
+- **Email:** andrearobbiani94@gmail.com
+- **Phone:** +39 320 712 2614
+- **GitHub:** https://github.com/AndRob94
+- **Location:** Rome, Italy · also available remotely
+
+## About this site
+
+The portfolio at https://andrearob.vercel.app was designed and built by Andrea in HTML, CSS and JavaScript with no framework (the animated blue background is WebGL), and is published on Vercel.
+
+## FAQ
+
+### What is Andrea Robbiani's tech stack?
+
+Mainly Next.js (App Router, Server Actions), React and TypeScript, with PostgreSQL and MySQL / MariaDB. On the back end he uses Node.js, Express, REST APIs, Auth.js for authentication, and Prisma or Drizzle ORM; for content he uses Strapi as a headless CMS; for payments, Stripe subscriptions and webhooks. On the front end, Tailwind CSS, GSAP and Framer Motion. He tests with Vitest and deploys on Vercel, cPanel and Plesk. He also writes PHP and SQL and has worked with WordPress, Angular and Bootstrap.
+
+### Is he available for work? Does he work remotely?
+
+Andrea is currently Full Stack Developer at Biancocreativo, a communications agency in Rome. He is open both to products to build and to team positions, and his portfolio says he replies within 24 hours. He is based in Rome and also available remotely. For current availability and terms, contact him directly at andrearobbiani94@gmail.com.
+
+### What kind of projects has he built?
+
+- Multi-country, multilingual websites on a headless CMS with a private area for doctors and medical reps, for an international pharmaceutical group (D.M.G. Italia)
+- His own subscription SaaS for collectors (Brick Archive and Pixel Archive, two products on the same codebase: one for LEGO® sets, one for video games and consoles), with Stripe recurring plans, webhooks, authentication and automatic valuations from third-party APIs
+- Mini Events, an e-commerce for party decoration rentals and printable kits, with a management system, REST API and invitations
+- The redesign of Zest Italy Tours, a Rome tour operator: from a PHP platform to Next.js without downtime, with a 3D map, an admin area and automatic PDF documents
+- A photography portfolio with a typographic opening and still gallery pages where the photos rise with the scroll
+- A corporate website for a market research institute in Rome
+- A site with admin panel built on Node.js and Express, for a live music production agency
+
+### Are client names disclosed?
+
+On the portfolio each project is described by its sector, with role, stack, status and features, and the detail pages show screenshots of the work. His CV names his employer (Biancocreativo) and four projects: Zest Italy Tours, D.M.G. Italia, Brick Archive and Pixel Archive, Mini Events. The other projects (market research, communications agency, live music) are described by sector only.
+
+### How do I contact him?
+
+Email andrearobbiani94@gmail.com or call +39 320 712 2614. His code is on GitHub at https://github.com/AndRob94.
+
+### Which languages does he speak?
+
+Italian (native), English (C1), Spanish (C1) and French (B2). He uses English and Spanish at a professional level.
+
+### Where is he based?
+
+Rome, Italy. He is also available to work remotely.
+
+### Does he work on the back end and deployment, or only the front end?
+
+Both. He designs data models on PostgreSQL and MySQL, builds REST APIs, authentication and Stripe integrations, and configures deploys on Vercel, cPanel and Plesk, including databases, SMTP, environment variables and domains. On some projects (the market research site, the communications agency site) his role was front end and animation.
+
+### Has he worked with payments and subscriptions?
+
+Yes. He developed SaaS platforms with Stripe subscriptions, free trials and webhook handling, including his own subscription SaaS for collectors.
+
+### Has he worked on international or multilingual projects?
+
+Yes. He built multi-country, multilingual sites for a pharmaceutical group (including Italy and Bulgaria), where each subsidiary manages its own localised content, and a site with an English version for a live music production agency. Before development he worked in digital communication for companies in Italy and Germany.
+
+---
+
+# Profilo in italiano
+
+> Andrea Robbiani è un full stack developer a Roma. Costruisce web app, piattaforme in abbonamento, e-commerce e gestionali veloci, solidi e pronti per la produzione, con Next.js, React e TypeScript su database PostgreSQL e MySQL. Da aprile 2026 è Full Stack Developer da Biancocreativo, agenzia di comunicazione e sviluppo digitale a Roma, dove si occupa di tutto il ciclo: requisiti, architettura, database, interfaccia e deploy. Lavora a Roma ed è disponibile anche da remoto.
+
+Comprende anche le informazioni del suo CV (PDF in italiano): datore di lavoro, nomi dei progetti ed esperienze precedenti. Nelle pagine del portfolio i progetti sono indicati con il loro settore.
+
+- Portfolio (italiano): https://andrearob.vercel.app/
+- Portfolio (inglese): https://andrearob.vercel.app/en/
+- CV (PDF, 2 pagine): https://andrearob.vercel.app/cv/andrea-robbiani-cv.pdf
+
+## In breve
+
+- **Nome:** Andrea Robbiani
+- **Ruolo:** Full Stack Developer
+- **Posizione attuale:** Full Stack Developer da Biancocreativo, agenzia di comunicazione e sviluppo digitale, Roma (aprile 2026 – oggi)
+- **Sede:** Roma, Italia; disponibile anche da remoto
+- **Stack principale:** Next.js, React, TypeScript, Node.js, SQL (PostgreSQL, MySQL), Tailwind CSS
+- **Inoltre:** Prisma, Drizzle ORM, Auth.js, Stripe, Strapi, API REST, Tailwind CSS, GSAP, Framer Motion, Vitest, Vercel, cPanel, Plesk
+- **Cosa sviluppa:** web app, SaaS in abbonamento, e-commerce, pannelli admin e gestionali, siti multi-paese con CMS headless, aree riservate
+- **Lingue:** italiano (madrelingua), inglese (C1), spagnolo (C1), francese (B2)
+- **Formazione:** Diploma Web Developer, Istituto CEFI, Roma (2025–2026)
+- **Email:** andrearobbiani94@gmail.com
+- **Telefono:** +39 320 712 2614
+- **GitHub:** https://github.com/AndRob94
+
+## Chi è
+
+Andrea è un full stack developer e lavora soprattutto con **Next.js, React e TypeScript**, su database **PostgreSQL e MySQL**. Sviluppa siti, web app e gestionali per aziende, dall'analisi dei requisiti al rilascio in produzione, integrando front-end, logica applicativa e servizi back-end.
+
+Gli piace il punto in cui un'esigenza di business diventa un prodotto che funziona: un flusso di abbonamento che non perde pagamenti, un gestionale che fa risparmiare ore di lavoro, un sito che si carica in fretta e si posiziona bene.
+
+Oggi è Full Stack Developer da Biancocreativo, agenzia di comunicazione a Roma. Sviluppa siti multi-paese con CMS headless, piattaforme SaaS con pagamenti ricorrenti, e-commerce, aree riservate e strumenti interni. Lavora a stretto contatto con designer, strategist e clienti.
+
+Prima del codice si è occupato di comunicazione digitale tra Italia e Germania. Da quel lavoro si porta un'abitudine: parte sempre da chi userà il prodotto, non dalla tecnologia.
+
+## Competenze
+
+- **Linguaggi:** TypeScript, JavaScript, PHP, SQL, HTML, CSS
+- **Front-end:** React, Next.js (App Router, Server Actions), Tailwind CSS, GSAP, Framer Motion, UX/UI, SEO tecnico; inoltre Angular e Bootstrap
+- **Back-end:** Node.js, Express, API REST, Auth.js, Prisma, Drizzle ORM, Strapi
+- **Database:** PostgreSQL, MySQL / MariaDB, SQLite
+- **Integrazioni:** Stripe (abbonamenti, webhook), Nodemailer / SMTP, API di terze parti
+- **Workflow e deploy:** Git, Vitest, Vercel, cPanel, Plesk, WordPress
+
+Altri strumenti usati nei progetti: MapLibre (mappe interattive), GSAP ScrollTrigger, Lottie, cron per gli aggiornamenti programmati.
+
+## Esperienza
+
+### Full Stack Developer · Biancocreativo, Roma — aprile 2026 – oggi
+
+Biancocreativo è un'agenzia di comunicazione e sviluppo digitale. Andrea sviluppa end-to-end siti web, applicazioni SaaS, e-commerce e gestionali per i clienti aziendali dell'agenzia: front-end, database, autenticazione, integrazioni e deploy.
+
+- Progetta API REST, aree riservate con ruoli e permessi, pagamenti e abbonamenti Stripe con webhook, automazioni e invio di email transazionali.
+- Migra soluzioni legacy in PHP verso Next.js e TypeScript, con test automatici (Vitest) e versionamento Git.
+- Ottimizza performance e SEO tecnico; cura deploy e manutenzione su Vercel, cPanel e Plesk (database, SMTP, variabili d'ambiente, domini).
+- Ha realizzato siti multi-paese con CMS headless e aree riservate per un gruppo farmaceutico internazionale (D.M.G. Italia).
+- Collabora ogni giorno con designer UX/UI e strategist per tradurre mockup e brief in prodotti funzionanti.
+
+Tecnologie: Next.js, TypeScript, React, Prisma, Drizzle, PostgreSQL, MySQL, Stripe, Strapi.
+
+## Come lavora
+
+1. **Codice affidabile:** Git ogni giorno, test con Vitest, debugging sistematico.
+2. **Performance:** caching, ottimizzazione delle immagini, lazy loading, attenzione ai Core Web Vitals.
+3. **SEO tecnico:** metadata, sitemap, Open Graph, HTML semantico.
+4. **Rilascio:** deploy e configurazione su Vercel, cPanel e Plesk, dal database alla posta.
+5. **Prima i requisiti:** analisi dei requisiti con il cliente prima di scrivere codice, con attenzione a UX/UI e ai dettagli.
+
+## Progetti
+
+Sette lavori selezionati. Nel portfolio sono indicati per settore; quattro sono citati per nome nel CV e il nome è riportato qui sotto (Zest Italy Tours, D.M.G. Italia, Brick Archive e Pixel Archive, Mini Events). Ognuno ha una pagina di dettaglio nel portfolio, numerata da 01 a 08 nell'ordine qui sotto (italiano: https://andrearob.vercel.app/#progetto-01 … #progetto-08, inglese: https://andrearob.vercel.app/en/#project-01 … #project-08).
+
+### 1. Tour operator — Zest Italy Tours
+
+- **Nome:** Zest Italy Tours (il progetto in evidenza nel CV)
+- **Tipo:** piattaforma web e gestionale per un tour operator
+- **Anno:** 2026
+- **Stato:** completato a ottobre 2026, senza interrompere il servizio in produzione
+- **Cliente:** tour operator, Roma
+- **Ruolo:** sviluppo full stack
+- **Stack:** Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-01
+
+Restyling evolutivo della piattaforma di un tour operator, a partire da un sito PHP custom con gestionale dei tour integrato. Nuova architettura dell'informazione, CMS, ottimizzazione mobile, accessibilità e SEO tecnico, senza interrompere il servizio in produzione. Sul gestionale ha modernizzato il sistema esistente e aggiunto la generazione automatica di documenti PDF da template dinamici popolati con i dati MariaDB.
+
+Funzioni principali: tour, journeys e destinazioni; mappa 3D dell'Italia legata all'elenco delle aree; magazine e ricerca; proposte di viaggio con link privato; area admin per tour, bozze, articoli, utenti e log; documenti PDF generati in automatico da template; test con Vitest; pagina 404 curata.
+
+### 2. Azienda farmaceutica — D.M.G. Italia
+
+- **Nome:** D.M.G. Italia
+- **Tipo:** siti multi-paese e area riservata
+- **Anno:** 2025–2026
+- **Stato:** online
+- **Cliente:** gruppo farmaceutico internazionale
+- **Ruolo:** sviluppo full stack, area riservata
+- **Stack:** Next.js, Strapi 5, MySQL, PostgreSQL, Drizzle, GSAP
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-03
+
+Ecosistema di siti multi-paese (tra cui Italia e Bulgaria) con CMS headless e area riservata per medici e informatori, con back-office per la gestione di utenti, documenti e comunicazioni. I contenuti sono localizzati e gestiti in autonomia da ogni filiale.
+
+Funzioni principali: siti multi-paese e multilingua; catalogo con filtri per area terapeutica; schede prodotto con foglietto illustrativo; area riservata per medici e informatori; documenti, comunicazioni e formazione video; animazioni GSAP; pagina 404 curata.
+
+### 3. Ricerche di mercato
+
+- **Tipo:** sito istituzionale
+- **Anno:** 2025
+- **Stato:** online
+- **Cliente:** istituto di ricerche di mercato, Roma
+- **Ruolo:** sviluppo front end
+- **Stack:** Next.js, TypeScript, Tailwind CSS
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-04
+
+Sito istituzionale per un istituto romano di ricerche di mercato e sondaggi. È progettato per presentare servizi e pubblicazioni e per generare contatti qualificati.
+
+Funzioni principali: sezioni azienda, consulenza, ricerche; pagine per tipologia di ricerca; area digital e geomarketing; company profile scaricabile; SEO tecnico.
+
+### 4. Archivio per collezionisti — Brick Archive e Pixel Archive
+
+- **Nome:** Brick Archive (set LEGO®) e Pixel Archive (videogiochi e console)
+- **Tipo:** SaaS per collezionisti
+- **Anno:** 2025–2026
+- **Stato:** online
+- **Cliente:** progetto personale
+- **Ruolo:** progettazione e sviluppo end-to-end
+- **Stack:** Next.js, Auth.js, Drizzle, MySQL, Stripe
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-05
+
+Il suo SaaS in abbonamento per collezionisti: una piattaforma per catalogare e gestire collezioni, con autenticazione, piani ricorrenti con Stripe e webhook, e dashboard utente. Due prodotti sulla stessa base di codice: uno per i set LEGO®, uno per videogiochi e console.
+
+Funzioni principali: valutazioni automatiche (Rebrickable, BrickEconomy, IGDB, PriceCharting); storico del valore; wishlist e collezioni pubbliche; export stampabile e backup; abbonamenti Stripe con prova gratuita, webhook e Customer Portal; cron di aggiornamento dei prezzi.
+
+### 5. Allestimenti per feste — Mini Events
+
+- **Nome:** Mini Events
+- **Tipo:** e-commerce e gestionale
+- **Anno:** 2026
+- **Stato:** in sviluppo
+- **Cliente:** allestimenti per feste ed eventi
+- **Ruolo:** sviluppo full stack
+- **Stack:** Next.js, MySQL, API REST, Nodemailer, Plesk
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-06
+
+E-commerce per il noleggio di allestimenti e la vendita di kit digitali e stampabili, con gestionale dedicato a catalogo, richieste e inviti, API e database relazionale.
+
+Funzioni principali: shop di stampabili e noleggio; carrello e account; richiesta location; inviti ed email con Nodemailer; gestionale del catalogo; deploy su Plesk.
+
+### 6. Portfolio fotografico
+
+- **Tipo:** sito portfolio
+- **Anno:** 2026
+- **Stato:** online
+- **Cliente:** Virginia Gallozzi, fotografa, Roma
+- **Ruolo:** design e sviluppo front end
+- **Stack:** HTML, CSS, JavaScript, Vercel
+- **Sito:** https://notaph.vercel.app
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-07
+
+Sito portfolio per una fotografa: un'apertura tipografica in cui parole e fotografie si incastrano, quattro gallerie a tema e pagine galleria che restano ferme mentre le foto salgono con lo scroll. Da cellulare l'apertura diventa una sequenza di foto a tutto schermo che cambiano da sole.
+
+Funzioni principali: apertura tipografica con le foto incastrate tra le parole; indice delle gallerie in cui ogni voce si apre in una striscia di foto, anche da sola a rotazione; pagine galleria ferme con foto di misure diverse che salgono con lo scroll; footer con la sigla che mette a fuoco la foto di sfondo; versione da cellulare dedicata.
+
+### 7. Musica dal vivo
+
+- **Tipo:** sito con pannello di amministrazione
+- **Anno:** 2025
+- **Stato:** online
+- **Cliente:** produzioni di musica dal vivo
+- **Ruolo:** sviluppo full stack
+- **Stack:** HTML, JavaScript, Node.js, Express
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-08
+
+Sito per un'agenzia di produzioni musicali live: archivio di eventi e artisti, versione inglese e pannello di amministrazione per aggiornare i contenuti in autonomia.
+
+Funzioni principali: archivio eventi e artisti; versione inglese; pannello di amministrazione; gallerie fotografiche.
+
+Altri progetti e codice su GitHub: https://github.com/AndRob94
+
+## Prima del codice
+
+### Communication Specialist · La Posta Vecchia, Ladispoli (Roma) — 2021
+
+Gestione della comunicazione aziendale, del sito web, dei canali social e delle newsletter.
+
+### Communication Specialist · MSM Marschall, Stoccarda (Germania) — 2017 – 2019
+
+Comunicazione digitale e contenuti per l'azienda, in un contesto internazionale.
+
+### Settore equestre: attività agonistica e istruzione — 2017 – 2025
+
+Con MSM Marschall, Allevamento di Villa Francesca e Allevamento del Fogliano: attività agonistica ad alto livello nel salto ostacoli, istruzione, preparazione dei cavalli e consulenza. Un percorso che gli ha dato disciplina, costanza, capacità di lavorare per obiettivi e l'abitudine ai contesti internazionali.
+
+## Formazione
+
+### Diploma Web Developer · Istituto CEFI, Roma — 2025 – 2026
+
+HTML, CSS, JavaScript, PHP, MySQL, WordPress, web design e SEO.
+
+## Lingue
+
+- Italiano: madrelingua
+- Inglese: C1
+- Spagnolo: C1
+- Francese: B2
+
+## Perché il suo profilo (dal CV)
+
+- Visione completa del progetto: dal confronto con il cliente al deploy in produzione.
+- Background in comunicazione: interfacce pensate per chi le usa, non solo per chi le sviluppa.
+- Abitudine a lavorare in contesti internazionali, con quattro lingue a livello professionale.
+
+## Contatti
+
+Andrea è disponibile sia per prodotti da costruire sia per posizioni in team. Sul suo sito scrive che risponde entro 24 ore.
+
+- **Email:** andrearobbiani94@gmail.com
+- **Telefono:** +39 320 712 2614
+- **GitHub:** https://github.com/AndRob94
+- **Dove:** Roma, Italia · disponibile anche da remoto
+
+## Questo sito
+
+Il portfolio su https://andrearob.vercel.app è progettato e sviluppato da Andrea in HTML, CSS e JavaScript, senza framework (lo sfondo blu animato è WebGL), ed è pubblicato su Vercel.
+
+## Domande frequenti
+
+### Qual è lo stack tecnologico di Andrea Robbiani?
+
+Soprattutto Next.js (App Router, Server Actions), React e TypeScript, con PostgreSQL e MySQL / MariaDB. Sul back-end usa Node.js, Express, API REST, Auth.js per l'autenticazione e Prisma o Drizzle ORM; per i contenuti Strapi come CMS headless; per i pagamenti abbonamenti e webhook Stripe. Sul front-end Tailwind CSS, GSAP e Framer Motion. Testa con Vitest e pubblica su Vercel, cPanel e Plesk. Scrive anche PHP e SQL e ha lavorato con WordPress, Angular e Bootstrap.
+
+### È disponibile per lavorare? Lavora da remoto?
+
+Oggi Andrea è Full Stack Developer da Biancocreativo, agenzia di comunicazione a Roma. È disponibile sia per prodotti da costruire sia per posizioni in team, e sul portfolio scrive che risponde entro 24 ore. Vive a Roma ed è disponibile anche da remoto. Per disponibilità e condizioni attuali conviene scrivergli direttamente: andrearobbiani94@gmail.com.
+
+### Che tipo di progetti ha realizzato?
+
+- Siti multi-paese e multilingua con CMS headless e area riservata per medici e informatori, per un gruppo farmaceutico internazionale (D.M.G. Italia)
+- Un SaaS proprio in abbonamento per collezionisti (Brick Archive e Pixel Archive, due prodotti sulla stessa base di codice: uno per i set LEGO®, uno per videogiochi e console), con piani ricorrenti Stripe, webhook, autenticazione e valutazioni automatiche da API di terze parti
+- Mini Events, un e-commerce per il noleggio di allestimenti per feste e la vendita di kit stampabili, con gestionale, API REST e inviti
+- Il restyling di Zest Italy Tours, tour operator romano: dalla piattaforma PHP a Next.js senza fermare il servizio, con mappa 3D, area admin e documenti PDF automatici
+- Un portfolio fotografico con apertura tipografica e pagine galleria ferme in cui le foto salgono con lo scroll
+- Un sito istituzionale per un istituto di ricerche di mercato a Roma
+- Un sito con pannello di amministrazione su Node.js ed Express, per un'agenzia di produzioni di musica dal vivo
+
+### I nomi dei clienti sono pubblici?
+
+Nel portfolio ogni progetto è descritto per settore, con ruolo, stack, stato e funzioni, e le schede mostrano le schermate del lavoro. Il CV riporta il datore di lavoro (Biancocreativo) e quattro progetti per nome: Zest Italy Tours, D.M.G. Italia, Brick Archive e Pixel Archive, Mini Events. Gli altri (ricerche di mercato, agenzia di comunicazione, musica dal vivo) sono indicati solo per settore.
+
+### Come si contatta?
+
+Email andrearobbiani94@gmail.com oppure telefono +39 320 712 2614. Il codice è su GitHub: https://github.com/AndRob94.
+
+### Quali lingue parla?
+
+Italiano (madrelingua), inglese (C1), spagnolo (C1) e francese (B2). Usa inglese e spagnolo a livello professionale.
+
+### Dove si trova?
+
+A Roma. È disponibile anche a lavorare da remoto.
+
+### Si occupa anche di back-end e deploy, o solo di front-end?
+
+Di entrambi. Progetta i modelli dati su PostgreSQL e MySQL, sviluppa API REST, autenticazione e integrazioni Stripe, e configura il deploy su Vercel, cPanel e Plesk, compresi database, SMTP, variabili d'ambiente e domini. In alcuni progetti (il sito per le ricerche di mercato, il sito dell'agenzia di comunicazione) il suo ruolo è stato front end e animazioni.
+
+### Ha lavorato con pagamenti e abbonamenti?
+
+Sì. Ha sviluppato piattaforme SaaS con abbonamenti Stripe, prova gratuita e gestione dei webhook, tra cui il suo SaaS in abbonamento per collezionisti.
+
+### Ha lavorato su progetti internazionali o multilingua?
+
+Sì. Ha realizzato siti multi-paese e multilingua per un gruppo farmaceutico (tra cui Italia e Bulgaria), dove ogni filiale gestisce i propri contenuti localizzati, e un sito con versione inglese per un'agenzia di musica dal vivo. Prima dello sviluppo ha lavorato nella comunicazione digitale per aziende in Italia e in Germania.

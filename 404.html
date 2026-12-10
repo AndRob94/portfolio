@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagina non trovata · Andrea Robbiani</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#021024">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=ranade@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&text=AND%20ROB&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <style>
+    /* 404 del sito, v15 (2026-10-29): stessa intestazione della homepage (logo a sinistra, a destra IT | EN al posto
+       del panino, perché qui non c'è main.js), Ranade e il gradiente a sfere di dune.js. La 404 della v14 è in
+       _archivio-v14-2026-10-29/404.html. Percorsi assoluti (/assets/...) perché la pagina può essere servita da
+       qualsiasi indirizzo. */
+    .nf {
+      position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); align-content: end; gap: 28px var(--pad);
+      padding: calc(var(--bar) + 24px) var(--pad) clamp(28px, 4vw, 56px);
+    }
+    .nf .stage__fx { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .nf__code { grid-column: 1 / -1; overflow: hidden; font: 500 clamp(140px, 30vw, 520px)/.8 var(--font); letter-spacing: -.07em; color: var(--c-4); padding-bottom: .04em; }
+    .nf__code .ch { transition-delay: calc(var(--i, 0) * 60ms); }
+    .nf__claim { max-width: 13em; font: 500 clamp(30px, 3.4vw, 60px)/1.02 var(--font); letter-spacing: -.04em; text-wrap: balance; }
+    .nf__claim em { font-style: normal; color: var(--c-3); }
+    .nf__side { align-self: end; display: flex; flex-direction: column; gap: 20px; font-size: 15px; color: var(--c-4); }
+    .nf__label { font-weight: 500; }
+    @media (max-width: 960px) {
+      .nf { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top is-scrolled">
+    <a class="top__brand" href="/" data-en="/en/" aria-label="Andrea Robbiani"><span class="top__mark" aria-hidden="true"><b><i>A</i><i>N</i><i>D</i></b><b><i>R</i><i>O</i><i>B</i></b></span></a>
+    <nav class="lang" aria-label="Lingua">
+      <a class="lang__link is-current" href="/" hreflang="it" lang="it">IT</a>
+      <a class="lang__link" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    </nav>
+  </header>
+
+  <main class="flow">
+    <section class="nf">
+      <canvas class="stage__fx" data-dune data-look="sphere" data-seed="3.1" aria-hidden="true"></canvas>
+      <div class="head nf__code" aria-hidden="true"><span data-split>404</span></div>
+      <h1 class="nf__claim" data-reveal>Questa pagina <span class="nobr">non esiste,</span> <em><span class="nobr">o non esiste più.</span></em></h1>
+      <div class="nf__side" data-reveal>
+        <p><span class="nf__label">Errore 404.</span> L'indirizzo potrebbe essere sbagliato, oppure la pagina è stata spostata.</p>
+        <div class="btns">
+          <a class="btn btn--main" href="/" data-en="/en/" data-en-text="Back to the start"><span>Torna all'inizio</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn" href="/#progetti" data-en="/en/#works" data-en-text="See the work"><span>Vedi i progetti</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // Vercel usa questa pagina per tutti gli indirizzi sbagliati; sotto /en/ diventa inglese
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = 'en';
+        document.title = 'Page not found · Andrea Robbiani';
+        document.querySelector('.lang')?.setAttribute('aria-label', 'Language');
+        document.querySelectorAll('.lang__link').forEach((a) => a.classList.toggle('is-current', a.lang === 'en'));
+        document.querySelectorAll('[data-en]').forEach((a) => {
+          a.setAttribute('href', a.dataset.en);
+          const t = a.dataset.enText;
+          if (t) a.querySelector('span').textContent = t;
+        });
+        document.querySelector('.nf__claim').innerHTML = "This page doesn't exist, <em>or no longer does.</em>";
+        document.querySelector('.nf__side p').innerHTML = '<span class="nf__label">Error 404.</span> The address may be wrong, or the page has been moved.';
+      }
+      // come nel sito: "404" che sale lettera per lettera, testi che emergono
+      document.querySelectorAll('[data-split]').forEach((el) => {
+        const chars = [...el.textContent];
+        el.replaceChildren(...chars.map((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c; return s; }));
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.head, [data-reveal]').forEach((el) => el.classList.add('is-in'))));
+    })();
+  </script>
+  <script src="/dune.js" defer></script>
+</body>
+</html>
