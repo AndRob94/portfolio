@@ -50,7 +50,7 @@ Project detail pages open from deep links numbered 01 to 08, in the order listed
 
 ## Projects
 
-- [Tour operator](https://andrearob.vercel.app/en/#project-01): incremental redesign of a Rome tour operator's custom PHP platform and tour management system, with no downtime for the live service (2026, completed October 2026, full stack) — Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- [Tour operator](https://andrearob.vercel.app/en/#project-01): incremental redesign of a Rome tour operator's custom PHP platform and tour management system, with no downtime for the live service (live at https://www.zestitalytours.com; 2026, completed October 2026, full stack) — Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
 - [Pharmaceutical company](https://andrearob.vercel.app/en/#project-03): multi-country website ecosystem (including Italy and Bulgaria) for an international pharmaceutical group, with headless CMS and a private area for doctors and medical reps (2025–2026, live, full stack) — Next.js, Strapi, MySQL, PostgreSQL, Drizzle, GSAP
 - [Market research](https://andrearob.vercel.app/en/#project-04): corporate website for a Rome-based market research institute, built to present services and generate qualified leads (2025, live, front end) — Next.js, TypeScript, Tailwind CSS
 - [Archive for collectors](https://andrearob.vercel.app/en/#project-05): his own subscription SaaS for collectors (two products on the same codebase: one for LEGO® sets, one for video games and consoles), with authentication, Stripe recurring plans and webhooks, automatic valuations from third-party APIs (2025–2026, live, designed and built end to end) — Next.js, Auth.js, Drizzle, MySQL, Stripe

@@ -5,21 +5,24 @@
    _archivio-v14-2026-10-29/styles.css. */
 
 :root {
-  /* palette: dal più scuro al più chiaro */
-  --c-0: #021024;           /* fondo */
-  --c-1: #052659;           /* superfici: menu, schede, galleria del progetto */
-  --c-2: #5483B3;           /* accento: numeri, filetti accesi, etichette */
-  --c-3: #7DA0CA;           /* testo secondario (7:1 sul fondo) */
-  --c-4: #C1E8FF;           /* testo principale e pulsante pieno */
+  /* palette v16 (2026-12-16): blu notte, ardesia e ambra, l'azzurro #5BC0DE solo per i dettagli. I due toni chiari del
+     testo (c-3, c-4) non sono nella palette: servono per leggere sul blu notte e sull'ardesia. Prima (v15) erano i cinque
+     blu #021024 #052659 #5483B3 #7DA0CA #C1E8FF. */
+  --c-0: #08132B;           /* fondo */
+  --c-1: #3A506B;           /* superfici: menu, schede, galleria del progetto */
+  --c-2: #D97706;           /* accento: numeri, filetti accesi, etichette, scheda della prima schermata (5,8:1 sul fondo) */
+  --c-3: #B4C2D3;           /* testo secondario (10:1 sul fondo, 4,6:1 sull'ardesia) */
+  --c-4: #E5E0D4;           /* testo principale e pulsante pieno (2026-12-16: era #F4F1EA, un bianco un po' più sporco su richiesta; 14:1 sul fondo) */
+  --c-5: #5BC0DE;           /* dettagli: punto "disponibile", punta del caricamento, contorno del focus */
 
   --bg: var(--c-0);
   --surface: var(--c-1);
-  --surface-2: #0a3170;     /* superficie al passaggio del mouse */
+  --surface-2: #46607F;     /* superficie al passaggio del mouse */
   --fg: var(--c-4);
   --fg-2: var(--c-3);
   --muted: var(--c-2);
-  --line: rgba(125, 160, 202, .16);
-  --line-2: rgba(125, 160, 202, .3);
+  --line: rgba(180, 194, 211, .16);
+  --line-2: rgba(180, 194, 211, .3);
 
   /* nomi della v14 ancora usati in qualche regola: puntano alla nuova palette */
   --navy: var(--c-1);
@@ -36,6 +39,8 @@
   --display: var(--font);
 
   --pad: clamp(16px, 2vw, 32px);                 /* margine della pagina */
+  --m: clamp(8px, .8vw, 14px);                   /* v16: stacco delle schede (prima schermata, Competenze, Contatti) dai bordi */
+  --card-r: clamp(14px, 1.3vw, 22px);            /* v16: angoli delle schede */
   --bar: 80px;                                   /* intestazione: logo e panino */
   --radius: 18px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -56,8 +61,24 @@ h1, h2, h3, p, figure { margin: 0; }
 button { font: inherit; color: inherit; }
 sup { line-height: 0; }
 svg { display: block; }
-::selection { background: var(--c-4); color: var(--c-0); }
-:focus-visible { outline: 2px solid var(--c-4); outline-offset: 3px; }
+::selection { background: var(--c-2); color: var(--c-0); }
+:focus-visible { outline: 2px solid var(--c-5); outline-offset: 3px; }
+
+/* barre di scorrimento (2026-12-16): niente barra grigia di sistema con le frecce, solo una linea ambra sottile e
+   arrotondata su un binario trasparente, nella pagina e nella scheda del progetto (testo a sinistra, foto a destra).
+   La barra è larga 10 px (facile da prendere col mouse) ma la linea che si vede è di 4 px: il bordo trasparente non si
+   colora (background-clip). Al passaggio del mouse la linea si allarga a 6 px e si schiarisce.
+   Chrome, Edge e Safari usano ::-webkit-scrollbar; Firefox, che non lo conosce, scrollbar-width e scrollbar-color
+   (in Chrome scrollbar-color farebbe ignorare le regole ::-webkit-scrollbar, per questo sta dentro @supports). */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 999px; background: var(--c-2) padding-box; }
+::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: #F0901F; }
+::-webkit-scrollbar-thumb:active { background-color: #F0901F; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--c-2) transparent; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--c-4); color: var(--c-0); padding: 10px 14px; border-radius: 999px; transition: top .2s; }
 .skip:focus { top: 16px; }
@@ -73,7 +94,7 @@ body.is-sheet { overflow: hidden; }
 .top > * { pointer-events: auto; }
 .top::before {
   content: ""; position: absolute; inset: 0 0 -24px; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(2, 16, 36, .92) 0%, rgba(2, 16, 36, .7) 62%, rgba(2, 16, 36, 0) 100%);
+  background: linear-gradient(180deg, rgba(8, 19, 43, .92) 0%, rgba(8, 19, 43, .7) 62%, rgba(8, 19, 43, 0) 100%);
   opacity: 0; transition: opacity .4s;
 }
 .top.is-scrolled::before { opacity: 1; }
@@ -91,7 +112,7 @@ body.is-sheet { overflow: hidden; }
      misurati perché le due parole comincino e finiscano allo stesso punto.
    - v15: AND in --c-3, ROB in --c-4 (prima blu acceso e bianco). */
 .top__mark {
-  --mark: var(--c-3); --cap: .8594em; --slope: .285; --cut: calc(var(--cap) * var(--slope)); --gap: calc(var(--cap) * .08);
+  --mark: var(--c-2); --cap: .8594em; --slope: .285; --cut: calc(var(--cap) * var(--slope)); --gap: calc(var(--cap) * .08);
   /* larghezza = quella di AND (somma delle tre lettere): è la base della diagonale e delle frazioni --x */
   display: flex; flex-direction: column; width: 1.4769em; font: 400 30px/.869 Anton, Impact, sans-serif;
 }
@@ -111,30 +132,37 @@ body.is-sheet { overflow: hidden; }
 .top__mark b + b i:nth-child(2) { --x: .3695; }
 .top__mark b + b i:nth-child(3) { --x: .0225; }
 
-/* ---------- Menu: il panino apre un menu piccolo sotto di sé, in alto a destra ----------
-   Misure intere: bottone 52 px, linee di 2 px in una scatola di 20×8, così il panino e la X stanno esattamente al centro. */
+/* ---------- Menu (v16, 2026-12-16): il panino del video di riferimento, tre linee sottili a gradini (corta a destra,
+   lunga, corta a sinistra), senza cerchio, in alto a sinistra: sulla prima schermata sta in cima alla colonna sottile.
+   Il logo è passato a destra (order). Aperto, le linee diventano una X su un tondo ardesia e il menu piccolo si apre
+   sotto, allineato a sinistra. Il bottone resta 52 × 52 per il dito; le linee (26 × 14) stanno esattamente al centro. */
+.top .menu { order: -1; }
 .menu { position: relative; }
 .menu__btn {
-  appearance: none; position: relative; width: 52px; height: 52px; padding: 0; border-radius: 50%; cursor: pointer;
-  display: grid; place-items: center; color: var(--fg);
-  background: rgba(5, 38, 89, .55); border: 1px solid var(--line-2);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: background .3s, border-color .3s, color .3s;
+  appearance: none; position: relative; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: var(--fg); background: transparent;
+  transition: background .3s, color .3s;
 }
-.menu__btn:hover { background: var(--c-1); border-color: var(--c-3); }
-.menu.is-open .menu__btn { background: var(--c-4); border-color: var(--c-4); color: var(--c-0); }
-.menu__lines { position: relative; display: block; width: 20px; height: 8px; }
-.menu__lines i { position: absolute; left: 0; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease), top .45s var(--ease); }
-.menu__lines i:first-child { top: 0; }
-.menu__lines i:last-child { top: 6px; }
-.menu.is-open .menu__lines i { top: 3px; }
-.menu.is-open .menu__lines i:first-child { transform: rotate(45deg); }
-.menu.is-open .menu__lines i:last-child { transform: rotate(-45deg); }
+.menu.is-open .menu__btn { background: var(--c-1); color: var(--c-4); }
+.menu__lines { position: relative; display: block; width: 26px; height: 14px; }
+.menu__lines i {
+  position: absolute; height: 2px; background: currentColor;
+  transition: width .45s var(--ease), top .45s var(--ease), left .45s var(--ease), transform .45s var(--ease), opacity .2s;
+}
+.menu__lines i:nth-child(1) { top: 0; left: 48%; width: 52%; }
+.menu__lines i:nth-child(2) { top: 6px; left: 0; width: 100%; }
+.menu__lines i:nth-child(3) { top: 12px; left: 0; width: 48%; }
+/* al passaggio le linee corte si allungano fino a fare un panino pieno */
+.menu:not(.is-open) .menu__btn:hover .menu__lines i:nth-child(1) { left: 0; width: 100%; }
+.menu:not(.is-open) .menu__btn:hover .menu__lines i:nth-child(3) { width: 100%; }
+.menu.is-open .menu__lines i:nth-child(1) { top: 6px; left: 0; width: 100%; transform: rotate(45deg); }
+.menu.is-open .menu__lines i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu.is-open .menu__lines i:nth-child(3) { top: 6px; left: 0; width: 100%; transform: rotate(-45deg); }
 .menu__panel {
-  position: absolute; top: calc(100% + 10px); right: 0; width: 272px; padding: 8px;
+  position: absolute; top: calc(100% + 10px); left: 0; width: 272px; padding: 8px;
   border-radius: 22px; background: var(--c-1); border: 1px solid var(--line-2);
   box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .65);
-  transform-origin: calc(100% - 26px) -10px; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96);
+  transform-origin: 26px -10px; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96);
   transition: opacity .2s, transform .35s var(--ease), visibility 0s .35s;
 }
 .menu.is-open .menu__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .45s var(--ease), visibility 0s; }
@@ -144,28 +172,28 @@ body.is-sheet { overflow: hidden; }
   border-radius: 14px; font: 500 17px/1 var(--font); letter-spacing: -.01em; color: var(--fg); transition: background .25s, color .25s;
 }
 .nav__link small { font: 500 12px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--c-2); transition: color .25s; }
-.nav__link:hover { background: rgba(193, 232, 255, .08); }
-.nav__link.is-active { background: rgba(193, 232, 255, .12); }
+.nav__link:hover { background: rgba(229, 224, 212, .08); }
+.nav__link.is-active { background: rgba(229, 224, 212, .12); }
 .nav__link.is-active small { color: var(--c-4); }
 .menu__nav .nav__link { opacity: 0; transform: translateY(-4px); transition: background .25s, opacity .2s, transform .3s; }
 .menu.is-open .menu__nav .nav__link { opacity: 1; transform: none; transition: background .25s, opacity .35s var(--ease), transform .5s var(--ease); transition-delay: 0s, calc(60ms + var(--i, 0) * 35ms), calc(60ms + var(--i, 0) * 35ms); }
 .menu__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 12px 6px 6px 14px; border-top: 1px solid var(--line); }
 .menu__mail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.2; color: var(--c-3); transition: color .25s; }
 .menu__mail:hover { color: var(--c-4); }
-.lang { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(2, 16, 36, .55); box-shadow: inset 0 0 0 1px var(--line); }
+.lang { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(8, 19, 43, .55); box-shadow: inset 0 0 0 1px var(--line); }
 .lang__link { min-width: 38px; height: 28px; padding: 0 9px; border-radius: 999px; display: grid; place-items: center; font: 500 12.5px/1 var(--font); letter-spacing: .02em; color: var(--c-3); transition: color .25s, background .25s; }
-.lang__link.is-current { background: var(--c-4); color: var(--c-0); }
-.lang__link:not(.is-current):hover { color: var(--c-4); background: rgba(193, 232, 255, .1); }
+.lang__link.is-current { background: var(--c-2); color: var(--c-0); }
+.lang__link:not(.is-current):hover { color: var(--c-4); background: rgba(229, 224, 212, .1); }
 
 /* ---------- Fondo animato (dune.js, data-look="sphere", prima schermata e 404): senza WebGL restano le stesse sfere, ferme ---------- */
 .stage__fx {
   background:
-    radial-gradient(34% 58% at 76% 42%, rgba(193, 232, 255, .55), rgba(193, 232, 255, 0) 70%),
-    radial-gradient(40% 70% at 74% 44%, rgba(84, 131, 179, .75), rgba(84, 131, 179, 0) 75%),
-    radial-gradient(36% 60% at 84% 100%, rgba(125, 160, 202, .6), rgba(125, 160, 202, 0) 75%),
-    radial-gradient(30% 50% at 22% 78%, rgba(5, 38, 89, .9), rgba(5, 38, 89, 0) 75%),
-    radial-gradient(55% 90% at 18% 10%, #021024, rgba(2, 16, 36, 0) 75%),
-    #031a3d;
+    radial-gradient(34% 58% at 76% 42%, rgba(229, 224, 212, .55), rgba(229, 224, 212, 0) 70%),
+    radial-gradient(40% 70% at 74% 44%, rgba(217, 119, 6, .75), rgba(217, 119, 6, 0) 75%),
+    radial-gradient(36% 60% at 84% 100%, rgba(180, 194, 211, .6), rgba(180, 194, 211, 0) 75%),
+    radial-gradient(30% 50% at 22% 78%, rgba(58, 80, 107, .9), rgba(58, 80, 107, 0) 75%),
+    radial-gradient(55% 90% at 18% 10%, #08132B, rgba(8, 19, 43, 0) 75%),
+    #0C1A36;
 }
 
 /* ---------- Pulsanti (2026-10-29): a pillola, come i campioni della palette ----------
@@ -177,15 +205,16 @@ body.is-sheet { overflow: hidden; }
   --nudge: 0em;
   display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; padding: 0 22px;
   border-radius: 999px; font: 500 15px/1 var(--font); letter-spacing: -.005em; white-space: nowrap;
-  color: var(--fg); background: rgba(5, 38, 89, .4); border: 1px solid var(--line-2);
+  color: var(--fg); background: rgba(58, 80, 107, .4); border: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background .3s, color .3s, border-color .3s;
 }
 .btn > span { display: block; transform: translateY(var(--nudge)); }
 .btn:hover { background: var(--c-4); border-color: var(--c-4); color: var(--c-0); }
-.btn--main { background: var(--c-4); border-color: var(--c-4); color: var(--c-0); padding-right: 7px; }
-.btn--main:hover { background: #fff; border-color: #fff; }
-.btn i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c-0); color: var(--c-4); transition: transform .5s var(--ease); }
+/* v16: il pulsante principale è ambra, con la freccia ambra nel cerchio blu notte */
+.btn--main { background: var(--c-2); border-color: var(--c-2); color: var(--c-0); padding-right: 7px; }
+.btn--main:hover { background: var(--c-4); border-color: var(--c-4); }
+.btn i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c-0); color: var(--c-2); transition: transform .5s var(--ease); }
 .btn:not(.btn--main) i { width: auto; height: auto; background: none; color: currentColor; }
 .btn--main:hover i { transform: rotate(-45deg); }
 
@@ -197,7 +226,7 @@ body.is-sheet { overflow: hidden; }
 .nobr { white-space: nowrap; }
 
 /* etichetta piccola sopra un blocco */
-.label { font: 500 13px/1.2 var(--font); letter-spacing: .01em; color: var(--c-3); }
+.label { font: 500 13px/1.2 var(--font); letter-spacing: .01em; color: var(--c-2); }
 
 /* Titolo della sezione: parola grande in Ranade e il numero .0N nel blu della palette */
 .head { position: relative; padding: clamp(88px, 11vw, 168px) var(--pad) clamp(28px, 3.2vw, 52px); }
@@ -229,7 +258,7 @@ body.is-sheet { overflow: hidden; }
   grid-column: 1 / span 9; max-width: 32em;
   font: 500 clamp(26px, 2.6vw, 44px)/1.12 var(--font); letter-spacing: -.03em; text-wrap: balance; color: var(--c-4);
 }
-.about__lead span { color: var(--c-3); }
+.about__lead span { color: var(--c-2); }
 .about__aside { grid-column: 10 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 15px; line-height: 1.55; color: var(--c-3); transition-delay: 90ms; }
 
 /* tabella: un filetto a tutta larghezza sopra ogni riga e sotto l'ultima, tra un'esperienza e l'altra solo a destra.
@@ -309,7 +338,7 @@ body.is-sheet { overflow: hidden; }
 .social { display: flex; gap: 8px; }
 .social a {
   width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--c-4); background: rgba(5, 38, 89, .4); border: 1px solid var(--line-2);
+  color: var(--c-4); background: rgba(58, 80, 107, .4); border: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background .3s, color .3s, border-color .3s;
 }
@@ -368,6 +397,36 @@ body.is-sheet { overflow: hidden; }
   .foot__copy { grid-column: 1 / -1; }
   .foot__link--top { justify-self: start; }
 }
+/* ---------- v16 (2026-12-16): la palette in tutte le sezioni ----------
+   Chi sono resta sul blu notte (frase in evidenza ed etichette ambra); Competenze è una scheda ardesia e Contatti una
+   scheda ambra come la prima schermata, staccate dai bordi e con gli angoli arrotondati come lei. Sull'ardesia il testo è
+   chiaro (#E5E0D4 6,3:1, #B4C2D3 4,6:1) e i numeri piccoli non sono ambra (2,6:1); sull'ambra tutto è blu notte (5,8:1). */
+.sec--skills, .sec--contact { margin: var(--m); border-radius: var(--card-r); }
+.sec--skills { --line: rgba(229, 224, 212, .2); background: var(--c-1); padding-bottom: clamp(56px, 7vw, 112px); }
+.sec--skills .head__title sup { color: var(--c-4); }
+.sec--skills .skills__gh span { text-decoration-color: rgba(229, 224, 212, .35); }
+.sec--skills .skills__gh i { color: var(--c-4); }
+
+.sec--contact { --line: rgba(8, 19, 43, .22); min-height: calc(100svh - 2 * var(--m)); background: var(--c-2); color: var(--c-0); }
+.sec--contact .head__title sup { color: var(--c-0); }
+/* "Parliamone": lettere chiare con contorno e ombra blu notte (l'ombra ambra sparirebbe sul fondo ambra) */
+.sec--contact [data-pop] { --pop-fill: var(--c-4); --pop-line: var(--c-0); --pop-shadow: var(--c-0); }
+.sec--contact :is(.contact__mail, .contact__tel) { color: var(--c-0); }
+.sec--contact :is(.contact__mail, .contact__tel):hover { text-decoration-color: var(--c-0); }
+.sec--contact .contact__note { color: var(--c-0); opacity: .78; }
+.sec--contact .btn { color: var(--c-0); background: transparent; border-color: rgba(8, 19, 43, .45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sec--contact .btn:hover { color: var(--c-4); background: var(--c-0); border-color: var(--c-0); }
+.sec--contact .btn--main { color: var(--c-4); background: var(--c-0); border-color: var(--c-0); }
+.sec--contact .btn--main:hover { background: var(--c-1); border-color: var(--c-1); }
+.sec--contact .btn--main i { background: var(--c-2); color: var(--c-0); }
+.sec--contact .social a { color: var(--c-0); background: transparent; border-color: rgba(8, 19, 43, .45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sec--contact .social a:hover { color: var(--c-2); background: var(--c-0); border-color: var(--c-0); }
+.sec--contact .foot, .sec--contact .foot__link { color: var(--c-0); }
+.sec--contact .foot__link:hover { color: var(--c-0); text-decoration: underline 1px; text-underline-offset: .25em; }
+.sec--contact .foot .top__mark { --mark: var(--c-1); }
+.sec--contact .foot .top__mark b + b { color: var(--c-0); }
+.sec--contact :focus-visible { outline-color: var(--c-0); }
+
 /* ==================== fine del blocco delle sezioni testuali ==================== */
 
 /* ---------- Cambio di sezione (2026-10-27): la "pagina" della sezione scelta entra dal basso sopra quella attuale
@@ -393,9 +452,9 @@ body.is-sheet { overflow: hidden; }
   color: var(--fg); background: var(--c-1); border: 1px solid var(--line-2); transition: background .3s, color .3s, transform .6s var(--ease);
 }
 .sheet__close:hover { background: var(--c-4); color: var(--c-0); transform: rotate(90deg); }
-.sheet__chip { align-self: flex-start; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(84, 131, 179, .16); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--c-4); font: 500 12.5px/1 var(--font); }
+.sheet__chip { align-self: flex-start; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(217, 119, 6, .16); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--c-4); font: 500 12.5px/1 var(--font); }
 .sheet__title { font: 500 clamp(40px, 4.2vw, 72px)/.98 var(--font); letter-spacing: -.045em; }
-.sheet__title em { font-style: normal; color: var(--c-3); }
+.sheet__title em { font-style: normal; color: var(--c-2); }
 .sheet__lead { max-width: 52ch; font-size: 15.5px; line-height: 1.6; color: var(--c-3); }
 .sheet__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--pad); margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .sheet__meta div { display: flex; flex-direction: column; gap: 6px; }
@@ -404,22 +463,22 @@ body.is-sheet { overflow: hidden; }
 .sheet__feats { display: flex; flex-wrap: wrap; gap: 6px; }
 .sheet__feats li { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; line-height: 1.3; color: var(--c-3); box-shadow: inset 0 0 0 1px var(--line-2); }
 .sheet__links { display: flex; flex-wrap: wrap; gap: 8px; }
-.sheet__link { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-4); color: var(--c-0); font: 500 14px/1 var(--font); transition: background .3s; }
-.sheet__link:hover { background: #fff; }
+.sheet__link { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-2); color: var(--c-0); font: 500 14px/1 var(--font); transition: background .3s; }
+.sheet__link:hover { background: var(--c-4); }
 .sheet__nav { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .sheet__btn { appearance: none; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--fg); }
 .sheet__btn--next { align-items: flex-end; text-align: right; }
 .sheet__btn small { font-size: 12px; color: var(--c-2); }
 .sheet__btn b { font: 500 19px/1.15 var(--font); letter-spacing: -.02em; transition: color .3s, transform .5s var(--ease); }
-.sheet__btn:hover b { color: #fff; }
+.sheet__btn:hover b { color: var(--c-2); }
 .sheet__btn--prev:hover b { transform: translateX(-4px); }
 .sheet__btn--next:hover b { transform: translateX(4px); }
-.sheet__gallery { min-height: 100vh; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 4vw, 64px); background: var(--c-1) radial-gradient(rgba(193, 232, 255, .1) 1px, transparent 1.5px) 0 0 / 26px 26px; }
+.sheet__gallery { min-height: 100vh; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 4vw, 64px); background: var(--c-1) radial-gradient(rgba(229, 224, 212, .1) 1px, transparent 1.5px) 0 0 / 26px 26px; }
 .sheet__fig { opacity: 0; }
-.sheet__fig img, .sheet__fig video { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--c-0); box-shadow: 0 40px 80px rgba(1, 8, 20, .55), 0 0 0 1px rgba(193, 232, 255, .08); }
+.sheet__fig img, .sheet__fig video { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--c-0); box-shadow: 0 40px 80px rgba(3, 8, 20, .55), 0 0 0 1px rgba(229, 224, 212, .08); }
 .sheet__fig video { aspect-ratio: 16 / 10; object-fit: cover; }
 .sheet__fig--phone { display: flex; flex-direction: column; align-items: center; }
-.sheet__fig--phone img { width: auto; height: min(78vh, 760px); max-width: 100%; object-fit: contain; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 40px 50px rgba(1, 8, 20, .5)); }
+.sheet__fig--phone img { width: auto; height: min(78vh, 760px); max-width: 100%; object-fit: contain; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 40px 50px rgba(3, 8, 20, .5)); }
 .sheet__fig--phone figcaption { width: 100%; }
 .sheet__fig figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 12.5px; color: var(--c-3); }
 .sheet__fig figcaption span:last-child { color: var(--c-4); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -462,7 +521,7 @@ body.is-sheet { overflow: hidden; }
    dall'ombra che resta ferma. Il contorno è un anello di text-shadow, così gli angoli restano vivi e il pieno non si
    assottiglia come con -webkit-text-stroke. */
 [data-pop] {
-  --pop-fill: var(--c-4); --pop-line: #06204a; --pop-shadow: #061a3c;
+  --pop-fill: var(--c-4); --pop-line: #1B2D4C; --pop-shadow: var(--c-2);
   font-weight: 700; letter-spacing: -.035em;
   padding: .12em .1em .1em .08em; margin: -.12em 0 -.1em -.08em;
 }

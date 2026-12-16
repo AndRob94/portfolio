@@ -1,0 +1,141 @@
+/* Andrea Robbiani · sito personale
+   v16 (2026-12-16): nuova prima schermata e apertura, dal video di riferimento mandato il 2026-12-16.
+   - Apertura (.loader, solo la prima visita della sessione): fondo blu notte, in basso una linea ambra che si riempie e
+     la percentuale. Alla fine la scheda ambra della prima schermata sale dal basso e spinge in alto il fondo del
+     caricamento (hero.js).
+   - Prima schermata (.hero): una scheda ambra con gli angoli arrotondati, staccata dai bordi. A sinistra una colonna
+     sottile (in cima il panino) con l'ora di Roma e il nome in verticale; in alto a sinistra la frase e, alla stessa
+     altezza, la foto a destra; in basso il nome. Niente righe né pulsanti sotto la foto (richiesta del 2026-12-16).
+   - Nella striscia orizzontale (works.js) la scheda si rimpicciolisce appena mentre scorre via (--pre).
+   Palette: #08132B blu notte, #3A506B ardesia, #D97706 ambra, #5BC0DE azzurro solo per i dettagli. Sull'ambra tutto il
+   testo è blu notte (5,8:1). */
+
+.intro {
+  /* --m: stacco della scheda dai bordi; --logo: larghezza del panino (52 px, 46 sotto i 960), che sta al centro della colonna */
+  --m: clamp(8px, .8vw, 14px); --logo: 52px;
+  --rail: calc(2 * var(--pad) + var(--logo) - 2 * var(--m));
+  position: relative; isolation: isolate; display: flex;
+  min-height: 100vh; min-height: 100svh; padding: var(--m);
+  background: var(--c-0);
+}
+.hero {
+  position: relative; flex: 1; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr);
+  border-radius: clamp(14px, 1.3vw, 22px); overflow: hidden;
+  background: var(--c-2); color: var(--c-0);
+  transform-origin: 0% 50%;
+}
+/* grana leggera, come sul resto del sito */
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grain); opacity: .07; mix-blend-mode: multiply; }
+
+/* ---------- colonna sottile a sinistra: centrata sotto il panino, con l'ora e il nome in verticale ---------- */
+.hero__rail {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: calc(var(--bar) - var(--m) + 10px) 0 clamp(16px, 3vh, 28px);
+  border-right: 1px solid rgba(8, 19, 43, .2);
+}
+.hero__rail span {
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  font: 500 12px/1 var(--font); letter-spacing: .02em; font-variant-numeric: tabular-nums;
+}
+.hero__rail-name { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- corpo: frase in alto a sinistra, foto in alto a destra alla stessa altezza, nome in basso ---------- */
+.hero__body {
+  position: relative; z-index: 1; container-type: inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 3vw, 56px);
+  /* in alto la prima riga della frase sta all'altezza del centro del panino; a destra la foto finisce a --pad dal bordo */
+  padding: calc(var(--bar) / 2 - var(--m) - .65em) calc(var(--pad) - var(--m)) clamp(14px, 2.6vh, 30px) clamp(20px, 2.2vw, 40px);
+  font-size: clamp(15px, 1.1vw, 18px);
+}
+.hero__lead {
+  grid-column: 1; grid-row: 1; max-width: 25ch;
+  font: 500 1em/1.3 var(--font); letter-spacing: -.01em; text-wrap: balance;
+}
+/* la foto comincia dove comincia la frase (.3em: lo spazio sopra le maiuscole nella prima riga) */
+.hero__aside { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; margin-top: .3em; }
+.hero__photo {
+  position: relative; width: clamp(150px, 16cqi, 280px); max-height: 42vh; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 6px; background: var(--c-1);
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* finché non c'è la foto: le iniziali sulla superficie ardesia */
+.hero__photo-ph {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 400 clamp(40px, 5cqi, 72px)/1 Anton, Impact, sans-serif; letter-spacing: .02em; color: rgba(229, 224, 212, .55);
+}
+
+/* il nome: due righe in maiuscolo. Il corpo è il minore tra l'11% della larghezza del corpo della scheda e il 16,5%
+   dell'altezza dello schermo, così sta intero anche sugli schermi bassi dei portatili (2026-12-16: a 250 px usciva) */
+.hero__name {
+  grid-column: 1 / -1; grid-row: 3; align-self: end;
+  font: 700 clamp(44px, min(11cqi, 16.5vh), 210px)/.84 var(--font); letter-spacing: -.045em; text-transform: uppercase;
+  margin: 0 0 -.06em -.05em;
+}
+.hero__name .hero__line { display: block; width: fit-content; overflow: hidden; padding: .06em .04em .04em; margin: -.06em -.04em -.04em; }
+.hero__name .hero__ch { display: inline-block; }
+
+/* ---------- ingresso dei contenuti (html.hero-pre la mette in head, hero.js la toglie) ---------- */
+.hero__ch { transition: transform 1s var(--ease); transition-delay: calc(.08s + var(--i, 0) * 34ms); }
+.hero [data-in] { transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: calc(.25s + var(--d, 0) * 90ms); }
+.hero__photo { transition: clip-path 1.2s cubic-bezier(.76, 0, .24, 1) .15s; clip-path: inset(0 0 0 0 round 6px); }
+.hero__photo > * { transition: transform 1.6s var(--ease) .15s; }
+html.hero-pre .hero__name { visibility: hidden; }
+html.hero-pre .hero__name.is-split { visibility: visible; }
+html.hero-pre .hero__ch { transform: translateY(108%); }
+html.hero-pre .hero [data-in] { opacity: 0; transform: translateY(14px); }
+html.hero-pre .hero__photo { clip-path: inset(100% 0 0 0 round 6px); }
+html.hero-pre .hero__photo > * { transform: scale(1.18); }
+html.hero-pre .top { opacity: 0; }
+.top { transition: opacity .8s var(--ease) .5s; }
+
+/* ---------- Apertura ---------- */
+.loader { display: none; }
+html.is-intro, html.is-intro body { overflow: hidden; }
+html.is-intro .loader {
+  position: fixed; inset: 0; z-index: 120; display: block; overflow: hidden;
+  background: var(--c-0); color: var(--c-3);
+}
+/* solo la linea che si riempie e la percentuale (2026-12-16: gli anni sono stati tolti) */
+.loader__line { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(96px, 17vh, 170px); height: 1px; background: rgba(180, 194, 211, .22); }
+.loader__line::before, .loader__line::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: rgba(180, 194, 211, .4); }
+.loader__line::before { left: 0; }
+.loader__line::after { right: 0; }
+.loader__fill { position: absolute; left: 0; top: -.5px; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--c-2); }
+/* la punta della linea: il dettaglio azzurro */
+.loader__fill::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-5); }
+.loader__count {
+  position: absolute; right: var(--pad); bottom: clamp(24px, 5vh, 52px);
+  font: 500 clamp(40px, 5.4vw, 96px)/1 var(--font); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--c-4);
+}
+
+/* la salita: il fondo del caricamento esce in alto mentre la scheda arriva da sotto, insieme */
+html.is-intro .hero { translate: 0 calc(100vh + 2 * var(--m)); }
+html.is-intro.is-rise .hero { translate: 0 0; transition: translate 1.05s cubic-bezier(.76, 0, .24, 1); }
+html.is-rise .loader { transform: translateY(-100%); transition: transform 1.05s cubic-bezier(.76, 0, .24, 1); }
+
+/* ---------- nella striscia orizzontale (works.js mette --pre: 0 ferma, 1 arrivata al primo progetto) ---------- */
+.ride.is-on .intro { --pre: 0; }
+.ride.is-on .hero { scale: calc(1 - .05 * var(--pre)); filter: brightness(calc(1 - .18 * var(--pre))); }
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width: 960px) {
+  .intro { --logo: 46px; }
+}
+/* fuori dalla striscia (finestre strette o quasi quadrate) il logo sta sulla scheda, in alto a destra: lì la foto
+   comincia sotto il logo */
+@media (min-width: 761px) {
+  .ride:not(.is-on) .hero__aside { margin-top: calc(var(--bar) - var(--m) - (var(--bar) / 2 - var(--m) - .65em) + 4px); }
+}
+@media (max-width: 760px) {
+  /* niente colonna: panino e logo stanno sulla scheda; frase e foto cominciano sotto, alla stessa altezza */
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero__rail { display: none; }
+  .hero__body {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: calc(var(--bar) - var(--m) + 8px) calc(var(--pad) - var(--m)) 18px;
+  }
+  .hero__lead { padding-top: 2px; }
+  .hero__photo { width: clamp(120px, 44cqi, 240px); max-height: 46vh; }
+  .hero__name { margin-top: 28px; font-size: clamp(44px, 17.4cqi, 120px); }
+}

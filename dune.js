@@ -83,12 +83,12 @@ uniform float uAmp;
 float g(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
 vec3 ramp(float d){
-  // v15 (2026-10-29): toni della palette #021024 #052659 #5483B3 #7DA0CA #C1E8FF
-  vec3 c0 = vec3(0.008, 0.063, 0.141);   // #021024, in alto a sinistra (dietro al claim)
-  vec3 c1 = vec3(0.020, 0.149, 0.349);   // #052659
-  vec3 c2 = vec3(0.490, 0.627, 0.792);   // #7DA0CA: il bordo luminoso della sfera
-  vec3 c3 = vec3(0.200, 0.340, 0.540);   // tra #052659 e #5483B3: il corpo della sfera, scuro abbastanza per il testo chiaro
-  vec3 c4 = vec3(0.030, 0.120, 0.280);   // blu profondo, il cuore della sfera in basso a destra
+  // v16 (2026-12-16): palette blu notte #08132B, ardesia #3A506B, ambra #D97706 (l'arco), azzurro #5BC0DE (il bagliore)
+  vec3 c0 = vec3(0.031, 0.075, 0.169);   // #08132B, in alto a sinistra (dietro al testo)
+  vec3 c1 = vec3(0.106, 0.176, 0.298);   // #1B2D4C, tra il blu notte e l'ardesia
+  vec3 c2 = vec3(0.851, 0.467, 0.024);   // #D97706: il bordo luminoso della sfera
+  vec3 c3 = vec3(0.227, 0.314, 0.420);   // #3A506B: il corpo della sfera, scuro abbastanza per il testo chiaro
+  vec3 c4 = vec3(0.078, 0.141, 0.255);   // #142441, il cuore della sfera in basso a destra
   vec3 c = mix(c0, c1, smoothstep(0.00, 0.30, d));
   c = mix(c, c2, smoothstep(0.30, 0.50, d));
   c = mix(c, c3, smoothstep(0.52, 0.72, d));
@@ -113,9 +113,9 @@ void main(){
   vec2 cIce = vec2(0.52 * e.x + 0.05 * sin(t * 0.6) + uPtr.x * 0.05, 0.20 * e.y + 0.05 * cos(t * 0.8) + uPtr.y * 0.03);
   vec2 cLow = vec2(-0.68 * e.x + 0.06 * cos(t * 0.7), -0.92 * e.y + 0.04 * sin(t * 1.1));
   vec2 cTop = vec2(-0.05 * e.x + 0.06 * sin(t * 0.5), 1.24 * e.y + 0.03 * cos(t * 0.9));
-  col = mix(col, vec3(0.757, 0.910, 1.000), 0.30 * g(q, cIce, 0.32));   // #C1E8FF
-  col = mix(col, vec3(0.040, 0.200, 0.440), 0.55 * g(q, cLow, 0.42));
-  col = mix(col, vec3(0.008, 0.063, 0.141), 0.65 * g(q, cTop, 0.40));   // #021024
+  col = mix(col, vec3(0.357, 0.753, 0.871), 0.22 * g(q, cIce, 0.32));   // #5BC0DE
+  col = mix(col, vec3(0.150, 0.220, 0.320), 0.55 * g(q, cLow, 0.42));
+  col = mix(col, vec3(0.031, 0.075, 0.169), 0.65 * g(q, cTop, 0.40));   // #08132B
   // un filo di rumore contro le bande del gradiente
   col += (hash(gl_FragCoord.xy + fract(t)) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);

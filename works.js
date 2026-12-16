@@ -27,6 +27,7 @@
   const endCol = ride.querySelector('.works__end');
   const items = [...ride.querySelectorAll('.work')];
   const N = items.length;
+  // v16 (2026-12-16): il panino è passato a sinistra e il logo a destra; la banda si centra sotto il logo
   const burger = document.querySelector('.menu__btn');
   const logo = document.querySelector('.top__brand');
 
@@ -83,11 +84,11 @@
     if (!on) {
       ride.style.height = ''; strip.style.transform = '';
       items.forEach((it) => { it.style.width = ''; it.style.removeProperty('--mh'); it.style.removeProperty('--e'); it.classList.add('is-open'); });
-      root.classList.remove('is-riding'); delete root.dataset.under;
+      root.classList.remove('is-riding'); delete root.dataset.under; delete root.dataset.underMenu;
       return;
     }
     W = root.clientWidth; H = window.innerHeight;
-    const b = burger?.getBoundingClientRect();
+    const b = logo?.getBoundingClientRect();
     wMin = b && b.width ? Math.round(4 * (W - (b.left + b.width / 2))) / 2 : Math.round(W * 0.08);
     wMin = clamp(wMin, 80, 160);
     // a sinistra due colonne chiuse intere (il logo, largo meno di una colonna, sta sempre sopra un colore solo), poi il
@@ -124,6 +125,7 @@
     // il progetto aperto comincia dopo le due colonne strette di sinistra e arriva al bordo destro; prima di s = 0 la
     // striscia ci arriva dalla prima schermata (ci arriva a s = -HOLD, così anche il primo progetto ha la sua pausa intera)
     const pre = smooth(clamp((s + PRE) / (PRE - HOLD), 0, 1));
+    if (real) intro?.style.setProperty('--pre', pre.toFixed(3));   // la scheda della prima schermata si allontana (hero.css)
     const Ls = W - wMax;
     const L = W + (Ls - W) * pre;                                // W = prima schermata (W - wMin) + banda (wMin)
     const extra = smooth(clamp((s - (N - 1) - HOLD) / (END - HOLD), 0, 1)) * Math.max(0, Ls + wMax + endW - W);
@@ -131,15 +133,21 @@
     c.strip.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     if (real) { under(x, widths, opens); AR.heroLogo?.(); }   // heroLogo (main.js): la scena chiara della prima schermata
   }
-  // colore del logo: chiaro sopra la prima schermata e le colonne scure, scuro sopra la banda e le colonne chiare
+  // colore del logo e del panino: chiari sopra le colonne scure, scuri sopra la banda e le colonne chiare (sopra la
+  // scheda ambra della prima schermata ci pensa hero.js)
   function under(x, widths, opens) {
-    if (!root.classList.contains('is-riding')) { delete root.dataset.under; return; }
-    const r = logo?.getBoundingClientRect(); if (!r) return;
-    const lx = r.left + r.width / 2;
-    const seq = [[W - wMin, false], [wMin, true], ...widths.map((w, i) => [w, opens[i] < 0.3 && items[i].dataset.tone === '3']), [endW, false]];
-    let pos = x, light = false;
-    for (const [w, l] of seq) { if (lx < pos + w) { light = l; break; } pos += w; }
-    if (light) root.dataset.under = 'light'; else delete root.dataset.under;
+    if (!root.classList.contains('is-riding')) { delete root.dataset.under; delete root.dataset.underMenu; return; }
+    // v16: la banda è blu notte (prima era chiara); le colonne chiuse data-tone="3" sono ambra
+    const seq = [[W - wMin, false], [wMin, false], ...widths.map((w, i) => [w, opens[i] < 0.3 && items[i].dataset.tone === '3']), [endW, false]];
+    const lightAt = (el) => {
+      const r = el?.getBoundingClientRect(); if (!r) return false;
+      const lx = r.left + r.width / 2;
+      let pos = x;
+      for (const [w, l] of seq) { if (lx < pos + w) return l; pos += w; }
+      return false;
+    };
+    if (lightAt(logo)) root.dataset.under = 'light'; else delete root.dataset.under;
+    if (lightAt(burger)) root.dataset.underMenu = 'light'; else delete root.dataset.underMenu;
   }
   const real = { strip, items };
   function riding() {

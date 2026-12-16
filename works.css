@@ -14,135 +14,32 @@
 
 .ride { position: relative; }
 
-/* ---------- Prima schermata ----------
-   Il fondo WebGL (dune.js, data-look="wheel") con un velo ai bordi e la grana; il claim in alto a sinistra, dove le
-   sfere sono più scure (le altre frasi girano negli angoli, vedi la ruota), la riga e i pulsanti in basso. I testi piccoli sono in --c-4: sopra la parte accesa della sfera
-   --c-3 non si leggerebbe abbastanza (2026-10-29). */
-.intro {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
-  min-height: 100vh; min-height: 100svh;
-  padding: calc(var(--bar) + clamp(24px, 6.5vh, 84px)) var(--pad) clamp(28px, 5.4vh, 56px);
-  background: var(--bg);
-}
-.intro .stage__fx { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; }
-.intro::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  /* bordi un po' più scuri (vignettatura) e un velo da sinistra, dove stanno i testi: l'arco chiaro della sfera passa
-     dietro la fine del claim e della riga, e lì il testo chiaro non arrivava a 4,5:1 */
-  background:
-    radial-gradient(70% 56% at 22% 28%, rgba(2, 16, 36, .66) 0%, rgba(2, 16, 36, .56) 48%, rgba(2, 16, 36, 0) 100%),
-    linear-gradient(90deg, rgba(2, 16, 36, .5) 0%, rgba(2, 16, 36, .36) 32%, rgba(2, 16, 36, .1) 60%, rgba(2, 16, 36, 0) 76%),
-    radial-gradient(130% 95% at 62% 42%, rgba(2, 16, 36, 0) 52%, rgba(2, 16, 36, .5) 100%),
-    linear-gradient(180deg, rgba(2, 16, 36, .38) 0%, rgba(2, 16, 36, 0) 22%, rgba(2, 16, 36, 0) 70%, rgba(2, 16, 36, .42) 100%);
-}
-.intro::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); opacity: .06; }
-.intro__claim {
-  max-width: 12.6em;
-  /* min(…, 10vh): su una finestra larga ma bassa il claim resta dentro la prima schermata */
-  font: 500 clamp(44px, min(5.6vw, 10vh), 104px)/1 var(--font); letter-spacing: -.045em; text-wrap: balance;
-  color: var(--c-4);
-}
-.intro__claim em { font-style: normal; color: var(--c-3); }
-/* "Dall'idea al codice.": all'ingresso una banda di colore (palette del sito) scorre da sinistra a destra e rivela il
-   testo. Il riflesso periodico e la luce che seguiva il mouse sono stati tolti il 2026-12-03: c'è la ruota delle scene. */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .intro__claim .chroma {
-    --base: var(--c-3);
-    color: transparent; -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text; background-clip: text;
-    background-image: linear-gradient(90deg,
-      var(--base) 0 40%, var(--c-4) 44%, #fff 47%, #8fd0ff 50.5%, var(--c-2) 54%, transparent 60% 100%);
-    background-size: 300% 100%; background-position: 0% 0; background-repeat: no-repeat;
-    padding-bottom: .08em; /* la clip non taglia le discendenti */
-  }
-  .is-in .intro__claim .chroma { animation: chroma-reveal 1.9s cubic-bezier(.45, 0, .2, 1) .55s both; }
-  @keyframes chroma-reveal { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-}
-@media (prefers-reduced-motion: reduce) { .is-in .intro__claim .chroma { animation: none; } }
-/* la ruota delle scene (2026-12-03, main.js): il fondo di ogni scena, con il fascio di luce, è in dune.js; qui ci sono le
-   frasi, ognuna nel suo angolo (data-at), e i colori di riga e pulsanti, che seguono data-tone di .intro (2, 3 e 4 sono
-   i fondi chiari) */
-.intro.has-wheel::before { display: none; }
-.intro__claims { position: relative; z-index: 2; display: grid; align-self: flex-start; max-width: 100%; }
-.intro__claims > * { grid-area: 1 / 1; align-self: start; }
-.intro__claim.is-ghost { opacity: 0; }
-.intro__alt { --ink: var(--c-4); --soft: var(--c-3); color: var(--ink); pointer-events: none; user-select: none; }
-.intro__alt:is([data-tone="2"], [data-tone="3"], [data-tone="4"]) { --ink: var(--c-0); --soft: var(--c-1); }
-.intro__alt:not(.is-split) { opacity: 0; }
-.intro__alt em { color: var(--soft); }
-.intro__alt > * { display: block; width: fit-content; white-space: nowrap; }   /* larghe quanto il testo: main.js le misura */
-/* --low = altezza di riga e pulsanti (main.js): le frasi in basso ci stanno sopra; quella a destra scende accanto, se c'è posto */
-.intro > .intro__alt { position: absolute; z-index: 2; max-width: none; font-size: clamp(44px, min(6.4vw, 11.4vh), 118px); }
-.intro > .intro__alt[data-at^="t"] { top: calc(var(--bar) + clamp(24px, 6.5vh, 84px)); }
-.intro > .intro__alt[data-at^="b"] { bottom: calc(var(--low, 200px) + clamp(26px, 5vh, 52px)); }
-.intro > .intro__alt[data-at="br"]:not(.is-up) { bottom: clamp(28px, 5.4vh, 56px); }
-.intro > .intro__alt[data-at$="l"] { left: var(--pad); }
-.intro > .intro__alt[data-at$="r"] { right: calc(var(--pad) - .045em); }
-.intro > .intro__alt[data-at$="r"] > * { margin-left: auto; }
-.intro__alt .ch { display: inline-block; opacity: 0; transform: translateY(.3em) rotate(5deg); }
-.intro__alt.is-in .ch { opacity: 1; transform: none; transition: opacity .4s calc(var(--i) * 22ms), transform .7s var(--ease) calc(var(--i) * 22ms); }
-.intro__alt.is-out .ch { opacity: 0; transform: translateY(-.16em); transition: opacity .26s calc(var(--i) / var(--n) * 260ms), transform .3s ease-in calc(var(--i) / var(--n) * 260ms); }
-.intro__side { z-index: 2; }
-.intro__side p, .intro__side .btn, .intro__side .btn i, .intro__pause { transition: color .3s, background .3s, border-color .3s, transform .4s var(--ease); }
-.intro:is([data-tone="2"], [data-tone="3"], [data-tone="4"]) .intro__side p { color: var(--c-0); }
-:is(.intro:is([data-tone="2"], [data-tone="3"], [data-tone="4"]) .btn, .intro .intro__pause:is([data-tone="2"], [data-tone="3"], [data-tone="4"])) { color: var(--c-0); background: transparent; border-color: var(--c-0); -webkit-backdrop-filter: none; backdrop-filter: none; outline-color: var(--c-0); }
-:is(.intro:is([data-tone="2"], [data-tone="3"], [data-tone="4"]) :is(.btn--main, .btn:hover), .intro .intro__pause:is([data-tone="2"], [data-tone="3"], [data-tone="4"]):hover) { color: var(--c-4); background: var(--c-0); border-color: var(--c-0); }
-.intro:is([data-tone="2"], [data-tone="3"], [data-tone="4"]) .btn--main i { color: var(--c-0); background: var(--c-4); }
-/* senza WebGL il fondo è un colore pieno */
-.intro:not(.has-wheel)[data-tone]:not([data-tone="0"]) .stage__fx, .intro:not(.has-wheel)[data-tone]:not([data-tone="0"])::before { opacity: 0; }
-.intro[data-tone="1"] { background: var(--c-1); }
-.intro[data-tone="2"] { background: var(--c-2); }
-.intro[data-tone="3"] { background: var(--c-3); }
-.intro[data-tone="4"] { background: var(--c-4); }
-/* logo e panino sopra una scena chiara (data-hero = il suo tono, main.js); il velo dello scroll prende lo stesso colore */
-html[data-hero="2"] { --hero: var(--c-2); }
-html[data-hero="3"] { --hero: var(--c-3); }
-html[data-hero="4"] { --hero: var(--c-4); }
+/* ---------- Prima schermata: dal 2026-12-16 (v16) è la scheda ambra di hero.css (la ruota delle scene è stata tolta) ---------- */
+
+/* logo e panino sopra la scheda ambra: hero.js mette html[data-hero] quando sotto il logo c'è la scheda e
+   html[data-menu-on] quando c'è sotto il panino; il velo dello scroll prende l'ambra */
+html[data-hero="amber"] { --hero: var(--c-2); }
 html[data-hero] .top .top__mark b:first-child { color: var(--c-1); }
 html[data-hero] .top .top__mark b + b { color: var(--c-0); }
 html[data-hero] .top::before { background: linear-gradient(to bottom, var(--hero) 62%, transparent); }
-html[data-hero]:not(.is-riding) .menu:not(.is-open) .menu__btn { background: var(--c-1); }
-/* telefono: ogni riga delle frasi sta intera anche a 320 px. --fit-alt = la più lunga in em, con un po' di margine
-   ("al mercato digitale." 9,4em; in inglese "to online marketplace." 11em): se cambiano i testi va ricalcolata */
-@media (max-width: 600px) {
-  .intro > .intro__alt { font-size: min(calc((100vw - 2 * var(--pad)) / var(--fit-alt, 9.75)), 48px); }
-  /* il titolo di apertura è più lungo: più piccolo sta su tre righe */
-  .intro__claim[data-tone="0"] { font-size: clamp(24px, calc((100vw - 2 * var(--pad)) / var(--fit, 11.6)), 40px); }
-}
-/* la seconda frase del titolo di apertura comincia sempre su una riga sua */
-h1.intro__claim em { display: block; width: fit-content; }
-html[lang="en"] .intro__claim { --fit-alt: 11.3; }
-html[lang="en"] .intro__claim[data-tone="0"] { --fit: 12.1; max-width: 14.6em; }
-/* pausa delle frasi (WCAG 2.2.2): accanto ai pulsanti (in basso a destra c'è una frase), sul telefono accanto alla riga di testo */
-.intro__pause {
-  appearance: none; flex: none; align-self: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
-  display: grid; place-items: center; cursor: pointer; color: var(--c-4);
-  background: rgba(5, 38, 89, .4); border: 1px solid var(--line-2); transition: background .3s, color .3s;
-}
-.intro__pause[hidden] { display: none; }
-.intro__pause:hover { background: var(--c-4); color: var(--c-0); }
-.intro__pause:focus-visible { outline: 2px solid var(--c-4); outline-offset: 3px; }
-.intro__pause .i-play, .intro__pause.is-paused .i-pause { display: none; }
-.intro__pause.is-paused .i-play { display: inline; }
-@media (max-width: 600px) { .intro__pause { position: absolute; top: 0; right: 0; } .intro__side p { padding-right: 60px; } }
-.intro .nobr { white-space: nowrap; }
-.intro__side { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.intro__side p {
-  max-width: 48ch; text-wrap: balance; font-size: clamp(15px, 1.12vw, 18px); line-height: 1.5;
-  color: var(--c-4);
-}
-
-/* dentro la corsa il velo sotto il logo e il panino resta spento (works.js, .is-riding): la scena ha già il suo fondo */
-html.is-riding .top::before { opacity: 0; }
-
 
 /* dentro la striscia il velo sotto il logo e il panino resta spento (works.js, .is-riding): le colonne arrivano fino in
-   cima, come nella v7-v11. Sopra una colonna chiara il logo passa ai toni scuri (data-under="light", works.js) */
+   cima, come nella v7-v11. Sopra la banda e le colonne chiare logo e panino passano ai toni scuri (data-under per il
+   logo, data-under-menu per il panino, works.js) */
 html.is-riding .top::before { opacity: 0; }
 html[data-under="light"] .top__mark b:first-child { color: var(--c-1); }
 html[data-under="light"] .top__mark b + b { color: var(--c-0); }
+html:is([data-menu-on], [data-under-menu="light"]) .menu:not(.is-open) .menu__btn { color: var(--c-0); }
 .top__mark b { transition: color .3s; }
+/* a destra il logo passa sopra la foto del progetto aperto, che può essere di ogni colore: lì ha un fondino blu notte
+   sfocato (fuori dalla prima schermata e dalla banda chiara) */
+.top__brand { position: relative; }
+.top__brand::before {
+  content: ""; position: absolute; inset: -9px -10px; z-index: -1; border-radius: 12px; pointer-events: none;
+  background: rgba(8, 19, 43, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; transition: opacity .3s;
+}
+html.is-riding:not([data-hero]):not([data-under]) .top__brand::before { opacity: 1; }
 
 /* ---------- Toni delle colonne: fondo, testo, testo secondario ----------
    Solo i due blu più scuri e il penultimo più chiaro (Alessio, 2026-10-29: "ci sono troppi colori della palette nella
@@ -151,19 +48,22 @@ html[data-under="light"] .top__mark b + b { color: var(--c-0); }
    e tutto bianco"): 14:1 e 18:1 sulle scure, 2,7:1 sulla chiara. Il resto del testo: sulle scure #7DA0CA (5,4:1 e 7:1),
    sulla chiara #021024 e #052659 (7:1 e 5,4:1).
    --tint: quanto il velo copre la copertina nella colonna chiusa; --dim: quanto si scurisce la foto sotto il velo (sulla
-   chiara, perché le parti bianche delle foto non schiariscano la colonna sotto il nome bianco). */
-.work { --tone-bg: var(--c-1); --tone-ink: var(--c-3); --tone-soft: var(--c-3); --tint: 62%; --dim: 1; }
+   chiara, perché le parti bianche delle foto non schiariscano la colonna sotto il nome bianco).
+   v16 (2026-12-16, palette blu notte / ardesia / ambra): le scure sono l'ardesia #3A506B e il blu notte #08132B (testo
+   #B4C2D3, 4,6:1 e 10:1), la chiara è l'ambra #D97706 con nomi e testi blu notte (5,8:1).
+   La banda "Progetti" è blu notte con la scritta ambra e la stella azzurra (dettaglio). */
+.work { --tone-bg: var(--c-1); --tone-ink: var(--c-3); --tone-soft: var(--c-3); --tone-name: var(--c-4); --tint: 62%; --dim: 1; }
 .work[data-tone="2"] { --tone-bg: var(--c-0); }
-.work[data-tone="3"] { --tone-bg: var(--c-3); --tone-ink: var(--c-0); --tone-soft: var(--c-1); --tint: 84%; --dim: .55; }
+.work[data-tone="3"] { --tone-bg: var(--c-2); --tone-ink: var(--c-0); --tone-soft: var(--c-0); --tone-name: var(--c-0); --tint: 84%; --dim: .55; }
 
 /* ---------- Base: lista (telefono, "riduci movimento", senza JavaScript) ---------- */
 .works__band {
   display: flex; align-items: baseline; gap: 14px; padding: calc(var(--bar) + 20px) var(--pad) 22px;
-  background: var(--c-3); color: var(--c-0);
+  background: var(--c-0); color: var(--c-2);
 }
 .works__band-title { order: 1; font: 500 clamp(56px, 15vw, 120px)/.9 var(--font); letter-spacing: -.05em; }
-.works__band-count { order: 2; font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--c-1); }
-.works__band-star { order: 3; margin-left: auto; font-size: clamp(26px, 2.4vw, 40px); line-height: 1; color: var(--c-1); animation: spin 14s linear infinite; }
+.works__band-count { order: 2; font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--c-3); }
+.works__band-star { order: 3; margin-left: auto; font-size: clamp(26px, 2.4vw, 40px); line-height: 1; color: var(--c-5); animation: spin 14s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .sec--works { background: var(--bg); }
@@ -189,7 +89,7 @@ html[data-under="light"] .top__mark b + b { color: var(--c-0); }
 /* i nomi dei progetti: maiuscole, Ranade 300, bianchi e tutti di un colore (vedi i toni sopra) */
 .work__title {
   grid-column: 1 / -1; display: block; font: 300 clamp(28px, 7.4vw, 48px)/1.04 var(--font); letter-spacing: -.01em;
-  text-transform: uppercase; text-wrap: balance; color: #fff;
+  text-transform: uppercase; text-wrap: balance; color: var(--tone-name);
 }
 .work__title em, .work__vtitle em { font-style: normal; }
 .work__title .work__word { white-space: nowrap; }
@@ -257,7 +157,7 @@ html[data-under="light"] .top__mark b + b { color: var(--c-0); }
   width: var(--w-min); height: var(--mh); padding: clamp(18px, 3vh, 32px) 0; pointer-events: none;
   writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
   font: 300 min(clamp(26px, 2.7vw, 46px), calc((var(--mh) - 2 * clamp(18px, 3vh, 32px)) / 13.8))/.95 var(--font); letter-spacing: -.005em;
-  text-transform: uppercase; color: #fff;
+  text-transform: uppercase; color: var(--tone-name);
   opacity: clamp(0, calc(1 - var(--e) * 2.4), 1);
 }
 /* il blocco dei testi ha sempre la larghezza della colonna aperta: la colonna stretta lo ritaglia, così niente va a capo

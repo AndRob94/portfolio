@@ -15,7 +15,9 @@ Source code of my personal website and portfolio.
 - **Single page, two languages**: Italian at `/` and English at `/en/`
 - **No build step, no dependencies**: hand-written HTML, CSS and vanilla
   JavaScript
-- **Animated WebGL background** on the hero, the skills card and the 404 page
+- **Opening sequence**: a line fills up with a percentage, then the amber hero
+  card slides in from below, with a live clock for Rome
+- **Animated WebGL background** on the 404 page
 - **Horizontal project strip** with cards that stack on smaller screens, an
   accordion and a detail view for each project, driven by a JSON block in the
   page
@@ -31,7 +33,9 @@ Source code of my personal website and portfolio.
 ├── en/index.html  English page, same structure
 ├── 404.html       Not found page
 ├── styles.css     Palette, typography, header and menu, sections, project view
-├── works.css      Hero and project strip
+├── hero.css       Opening sequence and hero card
+├── hero.js        Opening sequence, name reveal, Rome clock
+├── works.css      Project strip
 ├── works.js       Project strip: horizontal scroll, stacking cards, accordion
 ├── main.js        Header and menu, reveal animations, project view, language
 ├── dune.js        Animated WebGL background

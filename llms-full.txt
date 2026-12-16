@@ -83,6 +83,7 @@ Seven selected projects. On the portfolio they are identified by sector; four of
 - **Client:** tour operator, Rome
 - **Role:** full stack development
 - **Stack:** Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- **Live site:** https://www.zestitalytours.com
 - **Portfolio page:** https://andrearob.vercel.app/en/#project-01
 
 Incremental redesign of a tour operator's platform, starting from a custom PHP site with a built-in tour management system. New information architecture, CMS, mobile optimisation, accessibility and technical SEO, without interrupting the service in production. On the management side he modernised the existing system and added automatic generation of PDF documents from dynamic templates filled with MariaDB data.
@@ -356,6 +357,7 @@ Sette lavori selezionati. Nel portfolio sono indicati per settore; quattro sono 
 - **Cliente:** tour operator, Roma
 - **Ruolo:** sviluppo full stack
 - **Stack:** Next.js 16, TypeScript, PHP, MySQL / MariaDB, Vitest, Plesk
+- **Sito:** https://www.zestitalytours.com
 - **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-01
 
 Restyling evolutivo della piattaforma di un tour operator, a partire da un sito PHP custom con gestionale dei tour integrato. Nuova architettura dell'informazione, CMS, ottimizzazione mobile, accessibilità e SEO tecnico, senza interrompere il servizio in produzione. Sul gestionale ha modernizzato il sistema esistente e aggiunto la generazione automatica di documenti PDF da template dinamici popolati con i dati MariaDB.
