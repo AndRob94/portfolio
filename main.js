@@ -152,6 +152,20 @@
   const projectKeys = [...shown, ...Object.keys(PROJECTS).filter((k) => !shown.includes(k))];
   let sheetKey = null, sheetTimer = 0;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // a capo: le parole corte restano attaccate alla successiva (.nobr e non &nbsp;, vedi styles.css)
+  const SHORT = /^(il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|o|ma|se|che|non|ci|si|al|del|dal|nel|sul|col|ai|dei|nei|sui|dai|alla|alle|allo|agli|della|delle|dello|degli|nella|nelle|negli|sulla|sulle|dalla|dalle|the|an|of|to|on|at|for|and|or|but)$/i;
+  const glue = (t) => {
+    const w = String(t).split(/\s+/), out = [];
+    for (let i = 0; i < w.length; i++) {
+      let j = i; while (j < w.length - 1 && SHORT.test(w[j])) j++;
+      const grp = w.slice(i, j + 1).join(' ');
+      out.push(j > i || /\S-\S/.test(grp) ? `<span class="nobr">${esc(grp)}</span>` : esc(grp)); // anche le parole col trattino
+      i = j;
+    }
+    return out.join(' ');
+  };
+  // valori "a · b · c": ogni voce resta intera e si va a capo solo dopo il punto
+  const fmt = (t) => t.includes(' · ') ? t.split(' · ').map((x, j, all) => `<span class="nobr">${esc(x)}${j < all.length - 1 ? ' ·' : ''}</span>`).join(' ') : glue(t);
   function renderSheet(key) {
     const p = PROJECTS[key]; if (!p) return;
     const i = projectKeys.indexOf(key), n = projectKeys.length;
@@ -159,14 +173,14 @@
     const plain = (t) => t.replace(/<[^>]+>/g, '');
     const links = p.links || (p.link ? [[p.link, L.open]] : []);
     let k = 0;
-    const row = (dt, dd) => dd ? `<div class="sh" style="--i:${k++}"><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>` : '';
+    const row = (dt, dd) => dd ? `<div class="sh" style="--i:${k++}"><dt>${esc(dt)}</dt><dd>${fmt(dd)}</dd></div>` : '';
     sheet.innerHTML = `
       <div class="sheet__info">
         <div class="sheet__top sh" style="--i:0"><span>${L.project} ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><button class="sheet__close" type="button" data-sheet="close" aria-label="${L.close}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-        <span class="sheet__chip sh" style="--i:1">${esc(p.chip)}</span>
+        <div class="sheet__chips sh" style="--i:1">${[].concat(p.chip).map((c) => `<span class="sheet__chip">${esc(c)}</span>`).join('')}</div>
         <h2 class="sheet__title sh" style="--i:2">${p.title}</h2>
-        <p class="sheet__lead sh" style="--i:3">${esc(p.lead)}</p>
-        <dl class="sheet__meta">${(k = 4, row(L.role, p.role) + row(L.client, p.client) + row(L.stack, p.stack) + row(L.status, p.status))}</dl>
+        <p class="sheet__lead sh" style="--i:3">${glue(p.lead)}</p>
+        <dl class="sheet__meta">${(k = 4, row(L.role, p.role) + row(p.clientLabel || L.client, p.client) + row(L.stack, p.stack) + row(L.status, p.status))}</dl>
         <ul class="sheet__feats sh" style="--i:${k++}">${(p.feats || []).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
         ${links.length ? `<div class="sheet__links sh" style="--i:${k++}">${links.map(([href, label]) => `<a class="sheet__link" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
         <div class="sheet__nav sh" style="--i:${k++}">

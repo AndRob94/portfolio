@@ -72,7 +72,7 @@ Technologies: Next.js, TypeScript, React, Prisma, Drizzle, PostgreSQL, MySQL, St
 
 ## Projects
 
-Seven selected projects. On the portfolio they are identified by sector; four of them are named in his CV, and the name is given below (Zest Italy Tours, D.M.G. Italia, Brick Archive and Pixel Archive, Mini Events). Each has a detail page on the portfolio, numbered 01 to 08 in the order below (English: https://andrearob.vercel.app/en/#project-01 … #project-08, Italian: https://andrearob.vercel.app/#progetto-01 … #progetto-08). Stacks are taken from the projects' code.
+Eight selected projects. On the portfolio they are identified by sector, except AssisTeam24, shown under its product name; four of the others are named in his CV, and the name is given below (Zest Italy Tours, D.M.G. Italia, Brick Archive and Pixel Archive, Mini Events). Each has a detail page on the portfolio, numbered 01 to 09 and linked from its entry below (English: https://andrearob.vercel.app/en/#project-01 … #project-09, Italian: https://andrearob.vercel.app/#progetto-01 … #progetto-09). Stacks are taken from the projects' code.
 
 ### 1. Tour operator — Zest Italy Tours
 
@@ -90,7 +90,23 @@ Incremental redesign of a tour operator's platform, starting from a custom PHP s
 
 Key features: tours, journeys and destinations; 3D map of Italy linked to the list of regions; magazine and search; private-link travel proposals; admin area for tours, drafts, articles, users and logs; PDF documents generated automatically from templates; tests with Vitest; custom 404 page.
 
-### 2. Pharmaceutical company — D.M.G. Italia
+### 2. AssisTeam24 — healthcare management platform
+
+- **Name:** AssisTeam24
+- **Type:** healthcare management platform (web application) and product landing page
+- **Year:** 2026
+- **Status:** live and evolving
+- **Sector:** healthcare, digital health
+- **Role:** full stack design and development
+- **Stack:** Next.js, React, TypeScript, REST API, CDA R2
+- **Live site:** https://www.assisteam24.it
+- **Portfolio page:** https://andrearob.vercel.app/en/#project-09
+
+Design and development of a healthcare management platform for nursing homes (RSA), psychiatric facilities, outpatient clinics and polyclinics. He built the product landing page and the entire application ecosystem, with a digital clinical record, multi-role management and integration with the Italian Electronic Health Record 2.0 (FSE).
+
+Key features: product landing page; multi-facility healthcare management system; FSE 2.0 integration; digital clinical record; CDA R2 document generation; SPID and CIE login; two-factor authentication (2FA); roles and permissions; operational dashboards; document management; access security and traceability; responsive design.
+
+### 3. Pharmaceutical company — D.M.G. Italia
 
 - **Name:** D.M.G. Italia
 - **Type:** multi-country websites and private area
@@ -105,7 +121,7 @@ A multi-country website ecosystem (including Italy and Bulgaria) with a headless
 
 Key features: multi-country, multilingual sites; catalogue filtered by therapeutic area; product pages with package leaflets; private area for doctors and medical reps; documents, announcements and video training; GSAP animations; custom 404 page.
 
-### 3. Market research
+### 4. Market research
 
 - **Type:** corporate website
 - **Year:** 2025
@@ -119,7 +135,7 @@ Corporate website for a Rome-based market research and polling institute, design
 
 Key features: company, consulting and research sections; pages for each type of research; digital and geomarketing area; downloadable company profile; technical SEO.
 
-### 4. Archive for collectors — Brick Archive and Pixel Archive
+### 5. Archive for collectors — Brick Archive and Pixel Archive
 
 - **Name:** Brick Archive (LEGO® sets) and Pixel Archive (video games and consoles)
 - **Type:** SaaS for collectors
@@ -134,7 +150,7 @@ His own subscription SaaS for collectors: a platform for cataloguing and managin
 
 Key features: automatic valuations (Rebrickable, BrickEconomy, IGDB, PriceCharting); value history; wishlists and public collections; printable export and backups; Stripe subscriptions with free trial, webhooks and Customer Portal; scheduled price updates.
 
-### 5. Party decorations — Mini Events
+### 6. Party decorations — Mini Events
 
 - **Name:** Mini Events
 - **Type:** e-commerce and management system
@@ -149,7 +165,7 @@ E-commerce for renting party and event decorations and selling digital and print
 
 Key features: printables shop and rentals; cart and accounts; venue requests; invitations and emails with Nodemailer; catalogue management; deployed on Plesk.
 
-### 6. Photography portfolio
+### 7. Photography portfolio
 
 - **Type:** portfolio website
 - **Year:** 2026
@@ -164,7 +180,7 @@ Portfolio website for a photographer: a typographic opening where words and phot
 
 Key features: typographic opening with photos set between the words; gallery index where each entry opens into a strip of photos, also rotating on its own; still gallery pages with photos of different sizes rising with the scroll; footer where the logotype brings the background photo into focus; dedicated mobile layout.
 
-### 7. Live music
+### 8. Live music
 
 - **Type:** website with admin panel
 - **Year:** 2025
@@ -242,6 +258,7 @@ Andrea is currently Full Stack Developer at Biancocreativo, a communications age
 - His own subscription SaaS for collectors (Brick Archive and Pixel Archive, two products on the same codebase: one for LEGO® sets, one for video games and consoles), with Stripe recurring plans, webhooks, authentication and automatic valuations from third-party APIs
 - Mini Events, an e-commerce for party decoration rentals and printable kits, with a management system, REST API and invitations
 - The redesign of Zest Italy Tours, a Rome tour operator: from a PHP platform to Next.js without downtime, with a 3D map, an admin area and automatic PDF documents
+- AssisTeam24, a healthcare management platform for nursing homes, psychiatric facilities and outpatient clinics, with a digital clinical record, SPID and CIE login, 2FA and integration with the Italian Electronic Health Record 2.0 (FSE)
 - A photography portfolio with a typographic opening and still gallery pages where the photos rise with the scroll
 - A corporate website for a market research institute in Rome
 - A site with admin panel built on Node.js and Express, for a live music production agency
@@ -346,7 +363,7 @@ Tecnologie: Next.js, TypeScript, React, Prisma, Drizzle, PostgreSQL, MySQL, Stri
 
 ## Progetti
 
-Sette lavori selezionati. Nel portfolio sono indicati per settore; quattro sono citati per nome nel CV e il nome è riportato qui sotto (Zest Italy Tours, D.M.G. Italia, Brick Archive e Pixel Archive, Mini Events). Ognuno ha una pagina di dettaglio nel portfolio, numerata da 01 a 08 nell'ordine qui sotto (italiano: https://andrearob.vercel.app/#progetto-01 … #progetto-08, inglese: https://andrearob.vercel.app/en/#project-01 … #project-08).
+Otto lavori selezionati. Nel portfolio sono indicati per settore, tranne AssisTeam24 che compare con il nome del prodotto; quattro degli altri sono citati per nome nel CV e il nome è riportato qui sotto (Zest Italy Tours, D.M.G. Italia, Brick Archive e Pixel Archive, Mini Events). Ognuno ha una pagina di dettaglio nel portfolio, numerata da 01 a 09 e indicata nella sua voce qui sotto (italiano: https://andrearob.vercel.app/#progetto-01 … #progetto-09, inglese: https://andrearob.vercel.app/en/#project-01 … #project-09).
 
 ### 1. Tour operator — Zest Italy Tours
 
@@ -364,7 +381,23 @@ Restyling evolutivo della piattaforma di un tour operator, a partire da un sito 
 
 Funzioni principali: tour, journeys e destinazioni; mappa 3D dell'Italia legata all'elenco delle aree; magazine e ricerca; proposte di viaggio con link privato; area admin per tour, bozze, articoli, utenti e log; documenti PDF generati in automatico da template; test con Vitest; pagina 404 curata.
 
-### 2. Azienda farmaceutica — D.M.G. Italia
+### 2. AssisTeam24 — gestionale sanitario
+
+- **Nome:** AssisTeam24
+- **Tipo:** piattaforma gestionale sanitaria (web application) e landing page di prodotto
+- **Anno:** 2026
+- **Stato:** online, in evoluzione
+- **Settore:** healthcare, digital health
+- **Ruolo:** progettazione e sviluppo full stack
+- **Stack:** Next.js, React, TypeScript, API REST, CDA R2
+- **Sito:** https://www.assisteam24.it
+- **Scheda nel portfolio:** https://andrearob.vercel.app/#progetto-09
+
+Progettazione e sviluppo di una piattaforma gestionale sanitaria per RSA, strutture psichiatriche, ambulatori e poliambulatori. Realizzazione della landing page di prodotto e dell'intero ecosistema applicativo, con digitalizzazione della cartella clinica, gestione multi-ruolo e integrazione con il Fascicolo Sanitario Elettronico 2.0 (FSE).
+
+Funzioni principali: landing page di prodotto; gestionale sanitario multi-struttura; integrazione FSE 2.0; cartella clinica digitale; generazione documenti CDA R2; accesso SPID e CIE; autenticazione a due fattori (2FA); gestione ruoli e permessi; dashboard operative; gestione documentale; sicurezza e tracciabilità degli accessi; design responsive.
+
+### 3. Azienda farmaceutica — D.M.G. Italia
 
 - **Nome:** D.M.G. Italia
 - **Tipo:** siti multi-paese e area riservata
@@ -379,7 +412,7 @@ Ecosistema di siti multi-paese (tra cui Italia e Bulgaria) con CMS headless e ar
 
 Funzioni principali: siti multi-paese e multilingua; catalogo con filtri per area terapeutica; schede prodotto con foglietto illustrativo; area riservata per medici e informatori; documenti, comunicazioni e formazione video; animazioni GSAP; pagina 404 curata.
 
-### 3. Ricerche di mercato
+### 4. Ricerche di mercato
 
 - **Tipo:** sito istituzionale
 - **Anno:** 2025
@@ -393,7 +426,7 @@ Sito istituzionale per un istituto romano di ricerche di mercato e sondaggi. È 
 
 Funzioni principali: sezioni azienda, consulenza, ricerche; pagine per tipologia di ricerca; area digital e geomarketing; company profile scaricabile; SEO tecnico.
 
-### 4. Archivio per collezionisti — Brick Archive e Pixel Archive
+### 5. Archivio per collezionisti — Brick Archive e Pixel Archive
 
 - **Nome:** Brick Archive (set LEGO®) e Pixel Archive (videogiochi e console)
 - **Tipo:** SaaS per collezionisti
@@ -408,7 +441,7 @@ Il suo SaaS in abbonamento per collezionisti: una piattaforma per catalogare e g
 
 Funzioni principali: valutazioni automatiche (Rebrickable, BrickEconomy, IGDB, PriceCharting); storico del valore; wishlist e collezioni pubbliche; export stampabile e backup; abbonamenti Stripe con prova gratuita, webhook e Customer Portal; cron di aggiornamento dei prezzi.
 
-### 5. Allestimenti per feste — Mini Events
+### 6. Allestimenti per feste — Mini Events
 
 - **Nome:** Mini Events
 - **Tipo:** e-commerce e gestionale
@@ -423,7 +456,7 @@ E-commerce per il noleggio di allestimenti e la vendita di kit digitali e stampa
 
 Funzioni principali: shop di stampabili e noleggio; carrello e account; richiesta location; inviti ed email con Nodemailer; gestionale del catalogo; deploy su Plesk.
 
-### 6. Portfolio fotografico
+### 7. Portfolio fotografico
 
 - **Tipo:** sito portfolio
 - **Anno:** 2026
@@ -438,7 +471,7 @@ Sito portfolio per una fotografa: un'apertura tipografica in cui parole e fotogr
 
 Funzioni principali: apertura tipografica con le foto incastrate tra le parole; indice delle gallerie in cui ogni voce si apre in una striscia di foto, anche da sola a rotazione; pagine galleria ferme con foto di misure diverse che salgono con lo scroll; footer con la sigla che mette a fuoco la foto di sfondo; versione da cellulare dedicata.
 
-### 7. Musica dal vivo
+### 8. Musica dal vivo
 
 - **Tipo:** sito con pannello di amministrazione
 - **Anno:** 2025
@@ -516,6 +549,7 @@ Oggi Andrea è Full Stack Developer da Biancocreativo, agenzia di comunicazione 
 - Un SaaS proprio in abbonamento per collezionisti (Brick Archive e Pixel Archive, due prodotti sulla stessa base di codice: uno per i set LEGO®, uno per videogiochi e console), con piani ricorrenti Stripe, webhook, autenticazione e valutazioni automatiche da API di terze parti
 - Mini Events, un e-commerce per il noleggio di allestimenti per feste e la vendita di kit stampabili, con gestionale, API REST e inviti
 - Il restyling di Zest Italy Tours, tour operator romano: dalla piattaforma PHP a Next.js senza fermare il servizio, con mappa 3D, area admin e documenti PDF automatici
+- AssisTeam24, una piattaforma gestionale sanitaria per RSA, strutture psichiatriche e ambulatori, con cartella clinica digitale, accesso SPID e CIE, 2FA e integrazione con il Fascicolo Sanitario Elettronico 2.0 (FSE)
 - Un portfolio fotografico con apertura tipografica e pagine galleria ferme in cui le foto salgono con lo scroll
 - Un sito istituzionale per un istituto di ricerche di mercato a Roma
 - Un sito con pannello di amministrazione su Node.js ed Express, per un'agenzia di produzioni di musica dal vivo
