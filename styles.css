@@ -134,38 +134,30 @@ body.is-sheet { overflow: hidden; }
 
 /* ---------- Menu (v16, 2026-12-16): il panino del video di riferimento, tre linee sottili a gradini (corta a destra,
    lunga, corta a sinistra), senza cerchio, in alto a sinistra: sulla prima schermata sta in cima alla colonna sottile.
-   Il logo è passato a destra (order). Il menu piccolo si apre sotto, allineato a sinistra. Il bottone resta 52 × 52 per
-   il dito; le linee (26 × 14) stanno esattamente al centro.
-   2026-12-17: l'apertura viene dal componente Framer "Hamburger Menu" (Danyal Asif) mandato da Alessio, rifatto da zero
-   in SVG. Le linee sono tratti di un unico disegno (viewBox 32 × 32, centro 16,16): la corta in basso si ritira fino a un
-   punto e sparisce; quella in alto scorre verso sinistra lungo un tracciato che fa un ricciolo e scende al centro, così
-   diventa il secondo braccio della X; intanto tutto ruota di 45° e la linea lunga diventa il primo braccio. Aperto
-   resta solo la X, senza il tondo ardesia. Il tracciato in alto è lungo 75,85: chiuso se ne vedono i primi 11,5,
-   aperto gli ultimi 24 (dashoffset −51,85). */
+   Il logo è passato a destra (order). Aperto, le linee diventano una X su un tondo ardesia e il menu piccolo si apre
+   sotto, allineato a sinistra. Il bottone resta 52 × 52 per il dito; le linee (26 × 14) stanno esattamente al centro. */
 .top .menu { order: -1; }
 .menu { position: relative; }
 .menu__btn {
   appearance: none; position: relative; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center; color: var(--fg); background: transparent;
-  transition: color .3s;
+  transition: background .3s, color .3s;
 }
-.menu__lines { display: block; width: 32px; height: 32px; overflow: visible; }
-.menu__x {
-  transform-box: view-box; transform-origin: 16px 16px;
-  transition: transform .5s cubic-bezier(.65, 0, .25, 1);
+.menu.is-open .menu__btn { background: var(--c-1); color: var(--c-4); }
+.menu__lines { position: relative; display: block; width: 26px; height: 14px; }
+.menu__lines i {
+  position: absolute; height: 2px; background: currentColor;
+  transition: width .45s var(--ease), top .45s var(--ease), left .45s var(--ease), transform .45s var(--ease), opacity .2s;
 }
-.menu__x path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.menu__l1, .menu__l3 { stroke-dasharray: 11.5 100; stroke-dashoffset: 0; }
-.menu__l1 { transition: stroke-dasharray .5s cubic-bezier(.65, 0, .25, 1), stroke-dashoffset .5s cubic-bezier(.65, 0, .25, 1); }
-.menu__l3 {
-  stroke-dasharray: 10.5 100;
-  transition: stroke-dasharray .2s cubic-bezier(.25, 1, .5, 1) .34s, opacity 0s .34s;
-}
+.menu__lines i:nth-child(1) { top: 0; left: 48%; width: 52%; }
+.menu__lines i:nth-child(2) { top: 6px; left: 0; width: 100%; }
+.menu__lines i:nth-child(3) { top: 12px; left: 0; width: 48%; }
 /* al passaggio le linee corte si allungano fino a fare un panino pieno */
-.menu:not(.is-open, .is-settling) .menu__btn:hover :is(.menu__l1, .menu__l3) { stroke-dasharray: 24 100; transition-duration: .45s; transition-delay: 0s; transition-timing-function: var(--ease); }
-.menu.is-open .menu__x { transform: rotate(-45deg); transition-duration: .6s; transition-delay: .06s; }
-.menu.is-open .menu__l1 { stroke-dasharray: 24 100; stroke-dashoffset: -51.85; transition-duration: .55s; transition-delay: .05s; }
-.menu.is-open .menu__l3 { stroke-dasharray: 0 100; opacity: 0; transition: stroke-dasharray .16s cubic-bezier(.5, 0, .75, 0), opacity 0s .15s; }
+.menu:not(.is-open) .menu__btn:hover .menu__lines i:nth-child(1) { left: 0; width: 100%; }
+.menu:not(.is-open) .menu__btn:hover .menu__lines i:nth-child(3) { width: 100%; }
+.menu.is-open .menu__lines i:nth-child(1) { top: 6px; left: 0; width: 100%; transform: rotate(45deg); }
+.menu.is-open .menu__lines i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu.is-open .menu__lines i:nth-child(3) { top: 6px; left: 0; width: 100%; transform: rotate(-45deg); }
 .menu__panel {
   position: absolute; top: calc(100% + 10px); left: 0; width: 272px; padding: 8px;
   border-radius: 22px; background: var(--c-1); border: 1px solid var(--line-2);
@@ -443,7 +435,7 @@ body.is-sheet { overflow: hidden; }
 .pt__page { opacity: .5; }
 /* mentre si prepara la destinazione, titoli e testi si mettono al loro posto senza animarsi */
 .pt-still .ch, .pt-still [data-reveal] { transition: none !important; }
-.pt-still .menu__panel, .pt-still .nav__link, .pt-still .menu__x, .pt-still .menu__x path { transition: none !important; }
+.pt-still .menu__panel, .pt-still .nav__link, .pt-still .menu__lines i { transition: none !important; }
 
 /* ---------- Pagina del progetto (main.js, renderSheet) ---------- */
 .sheet {

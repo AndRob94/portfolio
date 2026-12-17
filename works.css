@@ -29,8 +29,7 @@ html[data-hero] .top::before { background: linear-gradient(to bottom, var(--hero
 html.is-riding .top::before { opacity: 0; }
 html[data-under="light"] .top__mark b:first-child { color: var(--c-1); }
 html[data-under="light"] .top__mark b + b { color: var(--c-0); }
-/* 2026-12-17: anche aperto, ora che la X non ha più il tondo ardesia dietro */
-html:is([data-menu-on], [data-under-menu="light"]) .menu .menu__btn { color: var(--c-0); }
+html:is([data-menu-on], [data-under-menu="light"]) .menu:not(.is-open) .menu__btn { color: var(--c-0); }
 .top__mark b { transition: color .3s; }
 /* a destra il logo passa sopra la foto del progetto aperto, che può essere di ogni colore: lì ha un fondino blu notte
    sfocato (fuori dalla prima schermata e dalla banda chiara) */
