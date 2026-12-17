@@ -30,10 +30,18 @@
   const menu = document.querySelector('.menu');
   const menuBtn = menu?.querySelector('.menu__btn');
   const menuPanel = document.getElementById('menu-panel');
+  // 2026-12-17: mentre la X torna panino (0,6 s) il passaggio del mouse non allunga le linee, così la chiusura è
+  // l'apertura al contrario anche col puntatore ancora sul bottone
+  let menuSettle;
   const setMenu = (open) => {
     if (!menu) return;
     const was = menu.classList.contains('is-open');
     menu.classList.toggle('is-open', open);
+    if (was !== open) {
+      clearTimeout(menuSettle);
+      menu.classList.toggle('is-settling', !open);
+      if (!open) menuSettle = setTimeout(() => menu.classList.remove('is-settling'), 650);
+    }
     menuBtn?.setAttribute('aria-expanded', String(open));
     menuBtn?.setAttribute('aria-label', open ? L.menuClose : L.menu);
     if (menuPanel) menuPanel.inert = !open;
