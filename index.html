@@ -86,19 +86,37 @@
     <a class="top__brand" href="#inizio" data-nav aria-label="Andrea Robbiani, torna all'inizio"><span class="top__mark" aria-hidden="true"><b><i>A</i><i>N</i><i>D</i></b><b><i>R</i><i>O</i><i>B</i></b></span></a>
     <div class="menu">
       <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu"><span class="menu__lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <!-- 2026-12-18: il menu aperto sul modello del "Motion Corner Menu" di Framer (Alessio). Il tondo del panino
+           si allarga a molla fino a diventare il pannello, dal suo angolo; poi entrano le voci una dopo l'altra e la
+           colonna dei contatti. Forma e tempi in styles.css (Menu, v17). -->
       <div class="menu__panel" id="menu-panel" inert>
-        <nav class="menu__nav" aria-label="Sezioni">
-          <a href="#progetti" class="nav__link" data-nav>Progetti<small>01</small></a>
-          <a href="#chi-sono" class="nav__link" data-nav>Chi sono<small>02</small></a>
-          <a href="#competenze" class="nav__link" data-nav>Competenze<small>03</small></a>
-          <a href="#contatti" class="nav__link" data-nav>Contatti<small>04</small></a>
-        </nav>
-        <div class="menu__foot">
-          <a class="menu__mail" href="mailto:andrearobbiani94@gmail.com">Scrivimi <span aria-hidden="true">↗</span></a>
-          <nav class="lang" aria-label="Lingua">
-            <a class="lang__link is-current" href="/" hreflang="it" lang="it" aria-current="page">IT</a>
-            <a class="lang__link" href="/en/" hreflang="en" lang="en" data-lang-switch data-alt-sheet="project-" aria-label="English version">EN</a>
-          </nav>
+        <div class="menu__sheet">
+          <div class="menu__head" aria-hidden="true"><span>Navigazione</span><span>Andrea Robbiani</span></div>
+          <div class="menu__body">
+            <nav class="menu__nav" aria-label="Sezioni">
+              <a href="#progetti" class="nav__link" data-nav><small aria-hidden="true">01</small><span>Progetti</span><svg class="nav__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#chi-sono" class="nav__link" data-nav><small aria-hidden="true">02</small><span>Chi sono</span><svg class="nav__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#competenze" class="nav__link" data-nav><small aria-hidden="true">03</small><span>Competenze</span><svg class="nav__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#contatti" class="nav__link" data-nav><small aria-hidden="true">04</small><span>Contatti</span><svg class="nav__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </nav>
+            <div class="menu__side">
+              <p class="menu__label">Contatti</p>
+              <a class="menu__line" href="mailto:andrearobbiani94@gmail.com">andrearobbiani94@gmail.com</a>
+              <a class="menu__line" href="tel:+393207122614">+39 320 712 2614</a>
+              <p class="menu__line">Roma, Italia</p>
+              <div class="menu__row">
+                <ul class="menu__social" aria-label="Profili">
+                  <li><a href="https://github.com/AndRob94" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
+                  <li><a href="/cv/andrea-robbiani-cv.pdf" download="Andrea-Robbiani-CV.pdf" aria-label="Scarica il CV"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <nav class="lang" aria-label="Lingua">
+                  <a class="lang__link is-current" href="/" hreflang="it" lang="it" aria-current="page">IT</a>
+                  <a class="lang__link" href="/en/" hreflang="en" lang="en" data-lang-switch data-alt-sheet="project-" aria-label="English version">EN</a>
+                </nav>
+              </div>
+              <a class="menu__cta" href="mailto:andrearobbiani94@gmail.com"><span>Scrivimi</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

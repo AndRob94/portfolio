@@ -40,6 +40,8 @@
     if (was && !open && menuPanel?.contains(document.activeElement)) menuBtn?.focus({ preventScroll: true });
   };
   menuPanel?.querySelectorAll('.nav__link').forEach((el, i) => el.style.setProperty('--i', i));
+  // 2026-12-18: anche la colonna dei contatti entra una riga dopo l'altra (styles.css, Menu aperto v17)
+  menuPanel?.querySelectorAll('.menu__side > *').forEach((el, i) => el.style.setProperty('--i', i));
   menuBtn?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
   document.addEventListener('click', (e) => { if (menu?.classList.contains('is-open') && !menu.contains(e.target)) setMenu(false); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
